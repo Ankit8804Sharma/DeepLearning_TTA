@@ -1,0 +1,94 @@
+diff --git a/TTA/src/training/trainer.py b/TTA/src/training/trainer.py
+index f648a00..64ffe81 100644
+--- a/TTA/src/training/trainer.py
++++ b/TTA/src/training/trainer.py
+@@ -286,6 +286,89 @@ def train(datasets, args):
+                 print(f"[head-select][omics] Selected head={sel_o} via SK loss: {omics_head_losses}")
+                     
+ 
++
++        # ===== Epoch-level recovery checkpoint =====
++        import random as _checkpoint_random
++
++        recovery_path = os.path.join(
++            args.results_dir, "recovery_epoch.pth"
++        )
++
++        recovery_state = {
++            "format_version": 1,
++            "completed_epoch": int(epoch),
++            "next_epoch": int(epoch + 1),
++            "config": dict(vars(args)),
++            "model": model.state_dict(),
++            "optimizer": optimizer.state_dict(),
++            "scheduler": (
++                lr_scheduler.state_dict()
++                if lr_scheduler is not None else None
++            ),
++            "selected_head": int(
++                getattr(model, "selected_head", 0)
++            ),
++            "omics_selected_head": int(
++                getattr(model, "omics_selected_head", 0)
++            ),
++            "model_schedule_state": {
++                name: getattr(model, name)
++                for name in (
++                    "modref_weight",
++                    "_modref_weight_base",
++                    "modref_apply_to_tokens"
++                )
++                if hasattr(model, name)
++            },
++            "python_rng_state": _checkpoint_random.getstate(),
++            "numpy_rng_state": np.random.get_state(),
++            "torch_rng_state": torch.get_rng_state(),
++            "cuda_rng_state": (
++                torch.cuda.get_rng_state_all()
++                if torch.cuda.is_available() else None
++            ),
++        }
++
++        if sk_loss is not None:
++            recovery_state["sk_loss"] = {
++                "state_dict": sk_loss.state_dict(),
++                "iteration": getattr(sk_loss, "i", None),
++                "logits_bank": getattr(
++                    sk_loss, "logits_bank", None
++                ),
++                "feature_bank": getattr(
++                    sk_loss, "feature_bank", None
++                ),
++            }
++
++        loader = datasets["train"]
++
++        for name, obj in (
++            ("loader", loader),
++            ("sampler", getattr(loader, "sampler", None)),
++        ):
++            generator = getattr(obj, "generator", None)
++            if generator is not None:
++                recovery_state[name + "_generator_state"] = (
++                    generator.get_state()
++                )
++
++        temporary_path = recovery_path + ".tmp"
++
++        with open(temporary_path, "wb") as checkpoint_file:
++            torch.save(recovery_state, checkpoint_file)
++            checkpoint_file.flush()
++            os.fsync(checkpoint_file.fileno())
++
++        os.replace(temporary_path, recovery_path)
++
++        print(
++            f"[epoch-checkpoint] Saved completed epoch {epoch}: "
++            f"{recovery_path}",
++            flush=True
++        )
++        # ===== End recovery checkpoint =====
++
+         print('#' * (22 + len(f'TRAIN Epoch: {epoch}')), '\n')
+ 
+     ### End of epoch: Save/Eval logic for best vs last epoch

@@ -1,0 +1,13 @@
+M  TTA/src/training/trainer.py
+A  experiments/brca_5fold_30ep/aggregate_summary.json
+A  experiments/brca_5fold_30ep/base_commit.txt
+A  experiments/brca_5fold_30ep/checkpoint_changes.patch
+A  experiments/brca_5fold_30ep/results.csv
+?? experiments/brca_5fold_30ep/environment.yaml
+?? experiments/brca_5fold_30ep/git_history.txt
+?? experiments/brca_5fold_30ep/git_status_before_commit.txt
+?? experiments/brca_5fold_30ep/gpu_information.txt
+?? experiments/brca_5fold_30ep/python_version.txt
+?? experiments/brca_5fold_30ep/reproduction_records/
+?? experiments/brca_5fold_30ep/requirements.txt
+?? experiments/brca_5fold_30ep/system_information.txt

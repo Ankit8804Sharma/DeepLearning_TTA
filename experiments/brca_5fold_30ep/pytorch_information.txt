@@ -1,0 +1,5 @@
+PyTorch: 2.3.1+cu121
+CUDA build: 12.1
+CUDA available: True
+GPU: NVIDIA GeForce RTX 4060
+cuDNN: 8902

@@ -1,0 +1,2 @@
+bag_size_test_mean,bag_size_test_std,bag_size_test_sem,loss_test_mean,loss_test_std,loss_test_sem,surv_loss_test_mean,surv_loss_test_std,surv_loss_test_sem,c_index_test_mean,c_index_test_std,c_index_test_sem,n_folds
+4096.0,0.0,0.0,8.600805377960205,2.6313688326428677,1.1767839167327439,8.600805377960205,2.6313688326428677,1.1767839167327439,0.6684366587171946,0.0683687614695779,0.03057543963668892,5

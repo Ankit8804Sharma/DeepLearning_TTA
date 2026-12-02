@@ -1,0 +1,981 @@
+/mnt/d/TTA_Data/tcga_brca_uni//extracted_mag20x_patch256_fp/uni/feats_h5
+task:  BRCA_uni_survival
+split_dir:  splits/survival/TCGA_BRCA_overall_survival_k=2
+data source:  /mnt/d/TTA_Data/tcga_brca_uni//extracted_mag20x_patch256_fp/uni/feats_h5
+All data sources have the same feature extraction parameters.
+Logging to: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/train.log
+
+################### Settings ###################
+max_epochs:  30
+lr:  0.0001
+wd:  1e-05
+accum_steps:  1
+opt:  adamW
+lr_scheduler:  cosine
+warmup_steps:  -1
+warmup_epochs:  15
+batch_size:  32
+grad_clip_norm:  5.0
+print_every:  1
+seed:  1
+num_workers:  2
+early_stopping:  0
+es_min_epochs:  5
+es_patience:  30
+es_metric:  loss
+model_type:  otmil_label
+num_coattn_layers:  1
+modality_type:  multi
+fusion_type:  coattn
+dropout:  0.3
+gene_simple_head:  True
+histo_agg:  mean
+omics_dir:  ./data_csvs/rna
+omics_modality:  pathway
+type_of_path:  hallmarks
+in_dim:  1024
+feat_dim_filter:  None
+bag_size:  -1
+train_bag_size:  4096
+val_bag_size:  4096
+loss_fn:  cox
+nll_alpha:  0.5
+loss_warmup_epochs:  0
+use_omics_ot:  True
+omics_proto_num:  16
+omics_ot_impl:  batchot
+use_image_ot:  True
+image_proto_num:  16
+image_ot_impl:  batchot
+enable_image_rho_ramp:  True
+image_feat_norm:  none
+histo_head:  coattn
+enable_omics_rho_ramp:  True
+image_pseudo_label:  1
+omics_pseudo_label:  1
+label_num_coattn_layers:  1
+enable_modality_refine:  1
+modref_weight:  0.5
+modref_tau:  0.1
+modref_layers:  1
+modref_apply_to_tokens:  1
+modref_freeze_epochs:  0
+modref_apply_switch_epoch:  -1
+modref_decay_start:  -1
+modref_decay_epochs:  0
+use_ot_as_weights:  1
+ot_weight_strategy:  mix
+ot_mix_coeff:  0.5
+ot_kl_weight:  0.1
+ot_attn_trainable:  0
+proto_ortho_weight:  0.0
+shared_prototypes:  1
+shared_proto_num:  32
+shared_proto_dim:  256
+shared_tau:  0.5
+joint_ot_single_path:  1
+exp_code:  TCGA_BRCA_overall_survival::multimodal::uni
+task:  BRCA_uni_survival
+target_col:  dss_survival_days
+n_label_bins:  4
+data_source:  ['/mnt/d/TTA_Data/tcga_brca_uni//extracted_mag20x_patch256_fp/uni/feats_h5']
+split_dir:  splits/survival/TCGA_BRCA_overall_survival_k=2
+split_names:  train,test
+overwrite:  False
+results_dir:  results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52
+tags:  None
+wandb_project:  tta_final
+num_heads:  5
+wsi_use_sk_multi:  1
+wsi_sk_weight:  0.01
+omics_use_sk_multi:  1
+omics_sk_weight:  0.01
+sk_every:  3
+wsi_use_ce:  1
+wsi_ce_weight:  0.5
+omics_use_ce:  1
+omics_ce_weight:  0.5
+debug_nans:  0
+ot_mode:  ubot
+rho_fixed:  1.0
+rho_strategy:  sigmoid
+rho_base:  0.1
+rho_upper:  1.0
+gamma_schedule:  None
+gamma_base:  1.0
+gamma_upper:  1.0
+mm_factor:  0.1
+split_name_clean:  TCGA_BRCA_overall_survival
+split_k:  2
+pretrain_enc:  uni
+pretrain_algo:  
+pretrain_exp:  
+pretrain_ckpt:  -1
+inference_prec:  fp32
+patch_mag:  20
+patch_size:  256
+feat_dim:  1024
+Using the following split names: ['train', 'test']
+Gene data loaded: 1218 samples
+Sample case_id examples: ['TCGA-AR-A5QQ', 'TCGA-D8-A1JA', 'TCGA-BH-A0BQ', 'TCGA-BH-A0BT', 'TCGA-A8-A06X']
+Gene data loaded: 1218 samples
+Sample case_id examples: ['TCGA-AR-A5QQ', 'TCGA-D8-A1JA', 'TCGA-BH-A0BQ', 'TCGA-BH-A0BT', 'TCGA-A8-A06X']
+successfully read splits for:  ['train', 'test']
+Numeric columns for scaling: 4168
+Non-numeric columns (excluded): ['sample']
+build_datasets: split=train len=686 batch_size=32
+split: train, n: 686
+build_datasets: split=test len=182 batch_size=32
+split: test, n: 182
+
+Init Model... Model modality: multi; histo_OT=True, omics_OT=True
+ot impl:  shot
+ot impl:  shot
+
+Init optimizer ... 
+No EarlyStopping... ########## TRAIN Epoch: 0 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.9993	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.5819	avg_omics_ce_loss: 1.5653	avg_modref_loss: 1.5643	avg_surv_loss: 0.0000
+batch 1	avg_bag_size: 4096.0000	avg_loss: 3.3555	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.5293	avg_omics_ce_loss: 1.5130	avg_modref_loss: 1.5936	avg_surv_loss: 1.4100
+batch 2	avg_bag_size: 4096.0000	avg_loss: 3.8730	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.5292	avg_omics_ce_loss: 1.5129	avg_modref_loss: 1.5923	avg_surv_loss: 1.9308
+batch 3	avg_bag_size: 4096.0000	avg_loss: 3.9027	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4896	avg_omics_ce_loss: 1.4736	avg_modref_loss: 1.5832	avg_surv_loss: 1.9993
+batch 4	avg_bag_size: 4096.0000	avg_loss: 3.5140	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.5082	avg_omics_ce_loss: 1.4919	avg_modref_loss: 1.5610	avg_surv_loss: 1.5995
+batch 5	avg_bag_size: 4096.0000	avg_loss: 3.2016	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4679	avg_omics_ce_loss: 1.4519	avg_modref_loss: 1.5431	avg_surv_loss: 1.3329
+batch 6	avg_bag_size: 4096.0000	avg_loss: 3.4540	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4766	avg_omics_ce_loss: 1.4607	avg_modref_loss: 1.5362	avg_surv_loss: 1.5766
+batch 7	avg_bag_size: 4096.0000	avg_loss: 3.3557	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4831	avg_omics_ce_loss: 1.4671	avg_modref_loss: 1.5294	avg_surv_loss: 1.4744
+batch 8	avg_bag_size: 4096.0000	avg_loss: 3.1763	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4648	avg_omics_ce_loss: 1.4489	avg_modref_loss: 1.5432	avg_surv_loss: 1.3106
+batch 9	avg_bag_size: 4096.0000	avg_loss: 3.2594	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4553	avg_omics_ce_loss: 1.4396	avg_modref_loss: 1.5383	avg_surv_loss: 1.4031
+batch 10	avg_bag_size: 4096.0000	avg_loss: 3.3878	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4669	avg_omics_ce_loss: 1.4511	avg_modref_loss: 1.5244	avg_surv_loss: 1.5241
+batch 11	avg_bag_size: 4096.0000	avg_loss: 3.2430	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4502	avg_omics_ce_loss: 1.4345	avg_modref_loss: 1.5220	avg_surv_loss: 1.3971
+batch 12	avg_bag_size: 4096.0000	avg_loss: 3.2395	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4319	avg_omics_ce_loss: 1.4164	avg_modref_loss: 1.5062	avg_surv_loss: 1.4148
+batch 13	avg_bag_size: 4096.0000	avg_loss: 3.3273	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4313	avg_omics_ce_loss: 1.4159	avg_modref_loss: 1.4932	avg_surv_loss: 1.5069
+batch 14	avg_bag_size: 4096.0000	avg_loss: 3.3657	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4308	avg_omics_ce_loss: 1.4154	avg_modref_loss: 1.4840	avg_surv_loss: 1.5485
+batch 15	avg_bag_size: 4096.0000	avg_loss: 3.3707	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4304	avg_omics_ce_loss: 1.4149	avg_modref_loss: 1.4817	avg_surv_loss: 1.5539
+batch 16	avg_bag_size: 4096.0000	avg_loss: 3.3944	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4269	avg_omics_ce_loss: 1.4115	avg_modref_loss: 1.4737	avg_surv_loss: 1.5833
+batch 17	avg_bag_size: 4096.0000	avg_loss: 3.4468	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4237	avg_omics_ce_loss: 1.4084	avg_modref_loss: 1.4634	avg_surv_loss: 1.6418
+batch 18	avg_bag_size: 4096.0000	avg_loss: 3.4935	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4293	avg_omics_ce_loss: 1.4139	avg_modref_loss: 1.4486	avg_surv_loss: 1.6861
+batch 19	avg_bag_size: 4096.0000	avg_loss: 3.5404	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4290	avg_omics_ce_loss: 1.4136	avg_modref_loss: 1.4370	avg_surv_loss: 1.7365
+batch 20	avg_bag_size: 4096.0000	avg_loss: 3.5358	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4238	avg_omics_ce_loss: 1.4083	avg_modref_loss: 1.4314	avg_surv_loss: 1.7388
+batch 21	avg_bag_size: 4096.0000	avg_loss: 3.5200	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4292	avg_omics_ce_loss: 1.4137	avg_modref_loss: 1.4251	avg_surv_loss: 1.7190
+[head-select][wsi] Selected head=0 via SK loss: [3.455271005630493, 3.45597243309021, 3.4563746452331543, 3.4564859867095947, 3.457409620285034]
+[head-select][omics] Selected head=4 via SK loss: [3.4652910232543945, 3.4653379917144775, 3.4654855728149414, 3.466377019882202, 3.4652581214904785]
+[epoch-checkpoint] Saved completed epoch 0: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+#################################### 
+
+########## TRAIN Epoch: 1 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 4.5691	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3185	avg_omics_ce_loss: 1.3047	avg_modref_loss: 1.2593	avg_surv_loss: 2.9081
+batch 1	avg_bag_size: 4096.0000	avg_loss: 4.8844	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3185	avg_omics_ce_loss: 1.3044	avg_modref_loss: 1.1282	avg_surv_loss: 3.2649
+batch 2	avg_bag_size: 4096.0000	avg_loss: 3.8095	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3358	avg_omics_ce_loss: 1.3218	avg_modref_loss: 1.1239	avg_surv_loss: 2.1766
+batch 3	avg_bag_size: 4096.0000	avg_loss: 3.7707	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3577	avg_omics_ce_loss: 1.3437	avg_modref_loss: 1.1148	avg_surv_loss: 2.1153
+batch 4	avg_bag_size: 4096.0000	avg_loss: 3.9367	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3814	avg_omics_ce_loss: 1.3672	avg_modref_loss: 1.0942	avg_surv_loss: 2.2646
+batch 5	avg_bag_size: 4096.0000	avg_loss: 4.1329	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3531	avg_omics_ce_loss: 1.3392	avg_modref_loss: 1.0830	avg_surv_loss: 2.4929
+batch 6	avg_bag_size: 4096.0000	avg_loss: 4.2214	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3782	avg_omics_ce_loss: 1.3640	avg_modref_loss: 1.0824	avg_surv_loss: 2.5550
+batch 7	avg_bag_size: 4096.0000	avg_loss: 4.1541	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3773	avg_omics_ce_loss: 1.3631	avg_modref_loss: 1.0619	avg_surv_loss: 2.4947
+batch 8	avg_bag_size: 4096.0000	avg_loss: 4.1226	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3941	avg_omics_ce_loss: 1.3798	avg_modref_loss: 1.0492	avg_surv_loss: 2.4502
+batch 9	avg_bag_size: 4096.0000	avg_loss: 4.1859	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4129	avg_omics_ce_loss: 1.3983	avg_modref_loss: 1.0316	avg_surv_loss: 2.4982
+batch 10	avg_bag_size: 4096.0000	avg_loss: 4.1920	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4090	avg_omics_ce_loss: 1.3944	avg_modref_loss: 1.0198	avg_surv_loss: 2.5117
+batch 11	avg_bag_size: 4096.0000	avg_loss: 4.1095	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4189	avg_omics_ce_loss: 1.4041	avg_modref_loss: 1.0032	avg_surv_loss: 2.4241
+batch 12	avg_bag_size: 4096.0000	avg_loss: 4.1766	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4273	avg_omics_ce_loss: 1.4124	avg_modref_loss: 0.9919	avg_surv_loss: 2.4848
+batch 13	avg_bag_size: 4096.0000	avg_loss: 3.9919	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4232	avg_omics_ce_loss: 1.4082	avg_modref_loss: 0.9814	avg_surv_loss: 2.3073
+batch 14	avg_bag_size: 4096.0000	avg_loss: 4.0289	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4267	avg_omics_ce_loss: 1.4116	avg_modref_loss: 0.9634	avg_surv_loss: 2.3458
+batch 15	avg_bag_size: 4096.0000	avg_loss: 3.9724	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4264	avg_omics_ce_loss: 1.4112	avg_modref_loss: 0.9452	avg_surv_loss: 2.2934
+batch 16	avg_bag_size: 4096.0000	avg_loss: 3.9706	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4386	avg_omics_ce_loss: 1.4231	avg_modref_loss: 0.9327	avg_surv_loss: 2.2831
+batch 17	avg_bag_size: 4096.0000	avg_loss: 3.9508	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4378	avg_omics_ce_loss: 1.4221	avg_modref_loss: 0.9211	avg_surv_loss: 2.2674
+batch 18	avg_bag_size: 4096.0000	avg_loss: 3.9178	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4425	avg_omics_ce_loss: 1.4267	avg_modref_loss: 0.9048	avg_surv_loss: 2.2333
+batch 19	avg_bag_size: 4096.0000	avg_loss: 3.8693	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4362	avg_omics_ce_loss: 1.4204	avg_modref_loss: 0.8921	avg_surv_loss: 2.1945
+batch 20	avg_bag_size: 4096.0000	avg_loss: 3.8512	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4280	avg_omics_ce_loss: 1.4123	avg_modref_loss: 0.8821	avg_surv_loss: 2.1874
+batch 21	avg_bag_size: 4096.0000	avg_loss: 3.8585	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4284	avg_omics_ce_loss: 1.4126	avg_modref_loss: 0.8771	avg_surv_loss: 2.1955
+[head-select][wsi] Selected head=0 via SK loss: [3.454496383666992, 3.456329345703125, 3.4569435119628906, 3.456561326980591, 3.456859827041626]
+[head-select][omics] Selected head=4 via SK loss: [3.465545892715454, 3.465273141860962, 3.465482473373413, 3.4661545753479004, 3.4652695655822754]
+[epoch-checkpoint] Saved completed epoch 1: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+#################################### 
+
+########## TRAIN Epoch: 2 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 3.4849	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.2637	avg_omics_ce_loss: 1.2473	avg_modref_loss: 0.5613	avg_surv_loss: 2.0545
+batch 1	avg_bag_size: 4096.0000	avg_loss: 3.6482	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3957	avg_omics_ce_loss: 1.3778	avg_modref_loss: 0.5438	avg_surv_loss: 2.0995
+batch 2	avg_bag_size: 4096.0000	avg_loss: 3.4524	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3696	avg_omics_ce_loss: 1.3517	avg_modref_loss: 0.5526	avg_surv_loss: 1.9305
+batch 3	avg_bag_size: 4096.0000	avg_loss: 3.2440	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4486	avg_omics_ce_loss: 1.4294	avg_modref_loss: 0.5339	avg_surv_loss: 1.6456
+batch 4	avg_bag_size: 4096.0000	avg_loss: 3.4914	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4432	avg_omics_ce_loss: 1.4241	avg_modref_loss: 0.5230	avg_surv_loss: 1.9028
+batch 5	avg_bag_size: 4096.0000	avg_loss: 3.1348	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4045	avg_omics_ce_loss: 1.3858	avg_modref_loss: 0.5236	avg_surv_loss: 1.5857
+batch 6	avg_bag_size: 4096.0000	avg_loss: 3.3890	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4145	avg_omics_ce_loss: 1.3953	avg_modref_loss: 0.5182	avg_surv_loss: 1.8298
+batch 7	avg_bag_size: 4096.0000	avg_loss: 3.4755	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4154	avg_omics_ce_loss: 1.3960	avg_modref_loss: 0.5149	avg_surv_loss: 1.9172
+batch 8	avg_bag_size: 4096.0000	avg_loss: 3.4348	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4219	avg_omics_ce_loss: 1.4021	avg_modref_loss: 0.5077	avg_surv_loss: 1.8729
+batch 9	avg_bag_size: 4096.0000	avg_loss: 3.3774	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4323	avg_omics_ce_loss: 1.4122	avg_modref_loss: 0.5059	avg_surv_loss: 1.8045
+batch 10	avg_bag_size: 4096.0000	avg_loss: 3.4925	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4313	avg_omics_ce_loss: 1.4109	avg_modref_loss: 0.4973	avg_surv_loss: 1.9234
+batch 11	avg_bag_size: 4096.0000	avg_loss: 3.4684	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4217	avg_omics_ce_loss: 1.4012	avg_modref_loss: 0.4859	avg_surv_loss: 1.9124
+batch 12	avg_bag_size: 4096.0000	avg_loss: 3.4716	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4217	avg_omics_ce_loss: 1.4008	avg_modref_loss: 0.4794	avg_surv_loss: 1.9165
+batch 13	avg_bag_size: 4096.0000	avg_loss: 3.4451	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4254	avg_omics_ce_loss: 1.4041	avg_modref_loss: 0.4762	avg_surv_loss: 1.8878
+batch 14	avg_bag_size: 4096.0000	avg_loss: 3.4492	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4217	avg_omics_ce_loss: 1.4001	avg_modref_loss: 0.4692	avg_surv_loss: 1.8979
+batch 15	avg_bag_size: 4096.0000	avg_loss: 3.4731	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4183	avg_omics_ce_loss: 1.3965	avg_modref_loss: 0.4635	avg_surv_loss: 1.9261
+batch 16	avg_bag_size: 4096.0000	avg_loss: 3.5304	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4122	avg_omics_ce_loss: 1.3902	avg_modref_loss: 0.4568	avg_surv_loss: 1.9916
+batch 17	avg_bag_size: 4096.0000	avg_loss: 3.4232	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4186	avg_omics_ce_loss: 1.3961	avg_modref_loss: 0.4476	avg_surv_loss: 1.8809
+batch 18	avg_bag_size: 4096.0000	avg_loss: 3.5166	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4159	avg_omics_ce_loss: 1.3931	avg_modref_loss: 0.4398	avg_surv_loss: 1.9785
+batch 19	avg_bag_size: 4096.0000	avg_loss: 3.5632	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4241	avg_omics_ce_loss: 1.4006	avg_modref_loss: 0.4328	avg_surv_loss: 2.0193
+batch 20	avg_bag_size: 4096.0000	avg_loss: 3.5710	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4289	avg_omics_ce_loss: 1.4049	avg_modref_loss: 0.4242	avg_surv_loss: 2.0250
+batch 21	avg_bag_size: 4096.0000	avg_loss: 3.5532	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4267	avg_omics_ce_loss: 1.4025	avg_modref_loss: 0.4208	avg_surv_loss: 2.0100
+[head-select][wsi] Selected head=0 via SK loss: [3.4539735317230225, 3.456239938735962, 3.456387758255005, 3.45635986328125, 3.4557013511657715]
+[head-select][omics] Selected head=1 via SK loss: [3.4655263423919678, 3.464879035949707, 3.4649596214294434, 3.4655258655548096, 3.465886116027832]
+[epoch-checkpoint] Saved completed epoch 2: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+#################################### 
+
+########## TRAIN Epoch: 3 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 2.5772	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3144	avg_omics_ce_loss: 1.3066	avg_modref_loss: 0.2461	avg_surv_loss: 1.1706
+batch 1	avg_bag_size: 4096.0000	avg_loss: 2.0631	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3937	avg_omics_ce_loss: 1.3844	avg_modref_loss: 0.2512	avg_surv_loss: 0.5853
+batch 2	avg_bag_size: 4096.0000	avg_loss: 2.4059	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4196	avg_omics_ce_loss: 1.4102	avg_modref_loss: 0.2411	avg_surv_loss: 0.9077
+batch 3	avg_bag_size: 4096.0000	avg_loss: 2.4375	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4195	avg_omics_ce_loss: 1.4101	avg_modref_loss: 0.2316	avg_surv_loss: 0.9388
+batch 4	avg_bag_size: 4096.0000	avg_loss: 2.5271	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3776	avg_omics_ce_loss: 1.3680	avg_modref_loss: 0.2391	avg_surv_loss: 1.0702
+batch 5	avg_bag_size: 4096.0000	avg_loss: 2.6904	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4197	avg_omics_ce_loss: 1.4096	avg_modref_loss: 0.2328	avg_surv_loss: 1.1945
+batch 6	avg_bag_size: 4096.0000	avg_loss: 2.8490	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4122	avg_omics_ce_loss: 1.4019	avg_modref_loss: 0.2291	avg_surv_loss: 1.3600
+batch 7	avg_bag_size: 4096.0000	avg_loss: 2.9874	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4196	avg_omics_ce_loss: 1.4092	avg_modref_loss: 0.2258	avg_surv_loss: 1.4928
+batch 8	avg_bag_size: 4096.0000	avg_loss: 2.8265	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4254	avg_omics_ce_loss: 1.4147	avg_modref_loss: 0.2259	avg_surv_loss: 1.3269
+batch 9	avg_bag_size: 4096.0000	avg_loss: 2.6825	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4143	avg_omics_ce_loss: 1.4034	avg_modref_loss: 0.2207	avg_surv_loss: 1.1942
+batch 10	avg_bag_size: 4096.0000	avg_loss: 2.7431	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4194	avg_omics_ce_loss: 1.4084	avg_modref_loss: 0.2136	avg_surv_loss: 1.2522
+batch 11	avg_bag_size: 4096.0000	avg_loss: 2.8506	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4280	avg_omics_ce_loss: 1.4168	avg_modref_loss: 0.2087	avg_surv_loss: 1.3529
+batch 12	avg_bag_size: 4096.0000	avg_loss: 2.8904	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4273	avg_omics_ce_loss: 1.4158	avg_modref_loss: 0.2056	avg_surv_loss: 1.3935
+batch 13	avg_bag_size: 4096.0000	avg_loss: 2.9176	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4228	avg_omics_ce_loss: 1.4113	avg_modref_loss: 0.2019	avg_surv_loss: 1.4266
+batch 14	avg_bag_size: 4096.0000	avg_loss: 3.0182	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4225	avg_omics_ce_loss: 1.4107	avg_modref_loss: 0.1970	avg_surv_loss: 1.5293
+batch 15	avg_bag_size: 4096.0000	avg_loss: 3.0181	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4288	avg_omics_ce_loss: 1.4167	avg_modref_loss: 0.1927	avg_surv_loss: 1.5234
+batch 16	avg_bag_size: 4096.0000	avg_loss: 3.0059	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4312	avg_omics_ce_loss: 1.4188	avg_modref_loss: 0.1889	avg_surv_loss: 1.5102
+batch 17	avg_bag_size: 4096.0000	avg_loss: 3.0332	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4275	avg_omics_ce_loss: 1.4149	avg_modref_loss: 0.1857	avg_surv_loss: 1.5425
+batch 18	avg_bag_size: 4096.0000	avg_loss: 2.9435	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4187	avg_omics_ce_loss: 1.4059	avg_modref_loss: 0.1850	avg_surv_loss: 1.4613
+batch 19	avg_bag_size: 4096.0000	avg_loss: 2.9314	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4186	avg_omics_ce_loss: 1.4055	avg_modref_loss: 0.1818	avg_surv_loss: 1.4505
+batch 20	avg_bag_size: 4096.0000	avg_loss: 2.9662	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4260	avg_omics_ce_loss: 1.4124	avg_modref_loss: 0.1785	avg_surv_loss: 1.4793
+batch 21	avg_bag_size: 4096.0000	avg_loss: 2.9337	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4238	avg_omics_ce_loss: 1.4101	avg_modref_loss: 0.1771	avg_surv_loss: 1.4491
+[head-select][wsi] Selected head=0 via SK loss: [3.4535486698150635, 3.4554076194763184, 3.456737756729126, 3.4558489322662354, 3.4564406871795654]
+[head-select][omics] Selected head=2 via SK loss: [3.465651512145996, 3.4652228355407715, 3.464458465576172, 3.4648375511169434, 3.467048406600952]
+[epoch-checkpoint] Saved completed epoch 3: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+#################################### 
+
+########## TRAIN Epoch: 4 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 3.7007	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.5216	avg_omics_ce_loss: 1.5188	avg_modref_loss: 0.1029	avg_surv_loss: 2.1201
+batch 1	avg_bag_size: 4096.0000	avg_loss: 2.5013	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3903	avg_omics_ce_loss: 1.3883	avg_modref_loss: 0.1042	avg_surv_loss: 1.0601
+batch 2	avg_bag_size: 4096.0000	avg_loss: 2.7106	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4162	avg_omics_ce_loss: 1.4143	avg_modref_loss: 0.1037	avg_surv_loss: 1.2464
+batch 3	avg_bag_size: 4096.0000	avg_loss: 2.4537	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4683	avg_omics_ce_loss: 1.4665	avg_modref_loss: 0.1022	avg_surv_loss: 0.9348
+batch 4	avg_bag_size: 4096.0000	avg_loss: 2.6394	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4893	avg_omics_ce_loss: 1.4872	avg_modref_loss: 0.0981	avg_surv_loss: 1.1024
+batch 5	avg_bag_size: 4096.0000	avg_loss: 2.6751	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4857	avg_omics_ce_loss: 1.4834	avg_modref_loss: 0.0968	avg_surv_loss: 1.1433
+batch 6	avg_bag_size: 4096.0000	avg_loss: 2.7106	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4681	avg_omics_ce_loss: 1.4656	avg_modref_loss: 0.0965	avg_surv_loss: 1.1949
+batch 7	avg_bag_size: 4096.0000	avg_loss: 2.6885	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4419	avg_omics_ce_loss: 1.4392	avg_modref_loss: 0.0971	avg_surv_loss: 1.1999
+batch 8	avg_bag_size: 4096.0000	avg_loss: 2.5680	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4563	avg_omics_ce_loss: 1.4534	avg_modref_loss: 0.0940	avg_surv_loss: 1.0665
+batch 9	avg_bag_size: 4096.0000	avg_loss: 2.6443	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4468	avg_omics_ce_loss: 1.4438	avg_modref_loss: 0.0935	avg_surv_loss: 1.1514
+batch 10	avg_bag_size: 4096.0000	avg_loss: 2.6899	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4248	avg_omics_ce_loss: 1.4217	avg_modref_loss: 0.0928	avg_surv_loss: 1.2199
+batch 11	avg_bag_size: 4096.0000	avg_loss: 2.5773	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4151	avg_omics_ce_loss: 1.4118	avg_modref_loss: 0.0901	avg_surv_loss: 1.1182
+batch 12	avg_bag_size: 4096.0000	avg_loss: 2.6596	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4190	avg_omics_ce_loss: 1.4156	avg_modref_loss: 0.0878	avg_surv_loss: 1.1964
+batch 13	avg_bag_size: 4096.0000	avg_loss: 2.7545	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4110	avg_omics_ce_loss: 1.4074	avg_modref_loss: 0.0855	avg_surv_loss: 1.3004
+batch 14	avg_bag_size: 4096.0000	avg_loss: 2.7979	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4216	avg_omics_ce_loss: 1.4177	avg_modref_loss: 0.0840	avg_surv_loss: 1.3341
+batch 15	avg_bag_size: 4096.0000	avg_loss: 2.7818	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4178	avg_omics_ce_loss: 1.4137	avg_modref_loss: 0.0821	avg_surv_loss: 1.3217
+batch 16	avg_bag_size: 4096.0000	avg_loss: 2.7955	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4175	avg_omics_ce_loss: 1.4131	avg_modref_loss: 0.0810	avg_surv_loss: 1.3365
+batch 17	avg_bag_size: 4096.0000	avg_loss: 2.7260	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4231	avg_omics_ce_loss: 1.4183	avg_modref_loss: 0.0798	avg_surv_loss: 1.2623
+batch 18	avg_bag_size: 4096.0000	avg_loss: 2.7190	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4197	avg_omics_ce_loss: 1.4147	avg_modref_loss: 0.0788	avg_surv_loss: 1.2584
+batch 19	avg_bag_size: 4096.0000	avg_loss: 2.7262	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4220	avg_omics_ce_loss: 1.4165	avg_modref_loss: 0.0775	avg_surv_loss: 1.2642
+batch 20	avg_bag_size: 4096.0000	avg_loss: 2.7289	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4165	avg_omics_ce_loss: 1.4107	avg_modref_loss: 0.0763	avg_surv_loss: 1.2732
+batch 21	avg_bag_size: 4096.0000	avg_loss: 2.7058	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4193	avg_omics_ce_loss: 1.4132	avg_modref_loss: 0.0759	avg_surv_loss: 1.2472
+[head-select][wsi] Selected head=0 via SK loss: [3.4548091888427734, 3.456515073776245, 3.4575400352478027, 3.457672595977783, 3.4574131965637207]
+[head-select][omics] Selected head=3 via SK loss: [3.465461492538452, 3.4670844078063965, 3.4645333290100098, 3.4642374515533447, 3.4674270153045654]
+[epoch-checkpoint] Saved completed epoch 4: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+#################################### 
+
+########## TRAIN Epoch: 5 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 2.6348	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4108	avg_omics_ce_loss: 1.4143	avg_modref_loss: 0.0550	avg_surv_loss: 1.1739
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.9610	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3327	avg_omics_ce_loss: 1.3353	avg_modref_loss: 0.0564	avg_surv_loss: 0.5870
+batch 2	avg_bag_size: 4096.0000	avg_loss: 2.1567	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4106	avg_omics_ce_loss: 1.4139	avg_modref_loss: 0.0538	avg_surv_loss: 0.7079
+batch 3	avg_bag_size: 4096.0000	avg_loss: 2.1651	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3974	avg_omics_ce_loss: 1.4006	avg_modref_loss: 0.0533	avg_surv_loss: 0.7268
+batch 4	avg_bag_size: 4096.0000	avg_loss: 2.1905	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3998	avg_omics_ce_loss: 1.4032	avg_modref_loss: 0.0519	avg_surv_loss: 0.7519
+batch 5	avg_bag_size: 4096.0000	avg_loss: 2.2352	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3754	avg_omics_ce_loss: 1.3784	avg_modref_loss: 0.0508	avg_surv_loss: 0.8225
+batch 6	avg_bag_size: 4096.0000	avg_loss: 2.1467	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3728	avg_omics_ce_loss: 1.3754	avg_modref_loss: 0.0503	avg_surv_loss: 0.7352
+batch 7	avg_bag_size: 4096.0000	avg_loss: 2.2060	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3708	avg_omics_ce_loss: 1.3731	avg_modref_loss: 0.0498	avg_surv_loss: 0.7978
+batch 8	avg_bag_size: 4096.0000	avg_loss: 2.2626	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3866	avg_omics_ce_loss: 1.3886	avg_modref_loss: 0.0498	avg_surv_loss: 0.8395
+batch 9	avg_bag_size: 4096.0000	avg_loss: 2.1817	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3888	avg_omics_ce_loss: 1.3906	avg_modref_loss: 0.0489	avg_surv_loss: 0.7555
+batch 10	avg_bag_size: 4096.0000	avg_loss: 2.1757	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4000	avg_omics_ce_loss: 1.4016	avg_modref_loss: 0.0482	avg_surv_loss: 0.7392
+batch 11	avg_bag_size: 4096.0000	avg_loss: 2.2515	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4137	avg_omics_ce_loss: 1.4149	avg_modref_loss: 0.0474	avg_surv_loss: 0.8022
+batch 12	avg_bag_size: 4096.0000	avg_loss: 2.2543	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4052	avg_omics_ce_loss: 1.4060	avg_modref_loss: 0.0468	avg_surv_loss: 0.8130
+batch 13	avg_bag_size: 4096.0000	avg_loss: 2.3431	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4054	avg_omics_ce_loss: 1.4058	avg_modref_loss: 0.0463	avg_surv_loss: 0.9024
+batch 14	avg_bag_size: 4096.0000	avg_loss: 2.3755	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4124	avg_omics_ce_loss: 1.4124	avg_modref_loss: 0.0459	avg_surv_loss: 0.9286
+batch 15	avg_bag_size: 4096.0000	avg_loss: 2.3574	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4056	avg_omics_ce_loss: 1.4051	avg_modref_loss: 0.0453	avg_surv_loss: 0.9169
+batch 16	avg_bag_size: 4096.0000	avg_loss: 2.3578	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4026	avg_omics_ce_loss: 1.4016	avg_modref_loss: 0.0446	avg_surv_loss: 0.9211
+batch 17	avg_bag_size: 4096.0000	avg_loss: 2.3089	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4057	avg_omics_ce_loss: 1.4041	avg_modref_loss: 0.0440	avg_surv_loss: 0.8699
+batch 18	avg_bag_size: 4096.0000	avg_loss: 2.3753	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4112	avg_omics_ce_loss: 1.4089	avg_modref_loss: 0.0435	avg_surv_loss: 0.9307
+batch 19	avg_bag_size: 4096.0000	avg_loss: 2.3882	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4110	avg_omics_ce_loss: 1.4079	avg_modref_loss: 0.0434	avg_surv_loss: 0.9446
+batch 20	avg_bag_size: 4096.0000	avg_loss: 2.4190	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4157	avg_omics_ce_loss: 1.4118	avg_modref_loss: 0.0430	avg_surv_loss: 0.9714
+batch 21	avg_bag_size: 4096.0000	avg_loss: 2.4076	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4135	avg_omics_ce_loss: 1.4094	avg_modref_loss: 0.0430	avg_surv_loss: 0.9622
+[head-select][wsi] Selected head=0 via SK loss: [3.4490020275115967, 3.451906204223633, 3.452463388442993, 3.455254077911377, 3.4536633491516113]
+[head-select][omics] Selected head=3 via SK loss: [3.465562582015991, 3.467864990234375, 3.4669508934020996, 3.4648828506469727, 3.4676427841186523]
+[epoch-checkpoint] Saved completed epoch 5: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+#################################### 
+
+########## TRAIN Epoch: 6 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 3.3079	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.5105	avg_omics_ce_loss: 1.4828	avg_modref_loss: 0.0386	avg_surv_loss: 1.7669
+batch 1	avg_bag_size: 4096.0000	avg_loss: 2.4892	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4572	avg_omics_ce_loss: 1.4312	avg_modref_loss: 0.0364	avg_surv_loss: 1.0099
+batch 2	avg_bag_size: 4096.0000	avg_loss: 2.1146	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4223	avg_omics_ce_loss: 1.3966	avg_modref_loss: 0.0350	avg_surv_loss: 0.6733
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.9702	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4440	avg_omics_ce_loss: 1.4161	avg_modref_loss: 0.0367	avg_surv_loss: 0.5050
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.9775	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4257	avg_omics_ce_loss: 1.3964	avg_modref_loss: 0.0380	avg_surv_loss: 0.5327
+batch 5	avg_bag_size: 4096.0000	avg_loss: 2.0206	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4046	avg_omics_ce_loss: 1.3740	avg_modref_loss: 0.0373	avg_surv_loss: 0.5989
+batch 6	avg_bag_size: 4096.0000	avg_loss: 2.0624	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3824	avg_omics_ce_loss: 1.3503	avg_modref_loss: 0.0372	avg_surv_loss: 0.6621
+batch 7	avg_bag_size: 4096.0000	avg_loss: 2.0196	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3849	avg_omics_ce_loss: 1.3504	avg_modref_loss: 0.0365	avg_surv_loss: 0.6189
+batch 8	avg_bag_size: 4096.0000	avg_loss: 2.0253	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3868	avg_omics_ce_loss: 1.3502	avg_modref_loss: 0.0350	avg_surv_loss: 0.6250
+batch 9	avg_bag_size: 4096.0000	avg_loss: 2.0199	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3884	avg_omics_ce_loss: 1.3496	avg_modref_loss: 0.0343	avg_surv_loss: 0.6181
+batch 10	avg_bag_size: 4096.0000	avg_loss: 2.0066	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3943	avg_omics_ce_loss: 1.3532	avg_modref_loss: 0.0340	avg_surv_loss: 0.6007
+batch 11	avg_bag_size: 4096.0000	avg_loss: 2.0042	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4168	avg_omics_ce_loss: 1.3720	avg_modref_loss: 0.0349	avg_surv_loss: 0.5780
+batch 12	avg_bag_size: 4096.0000	avg_loss: 2.0938	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4236	avg_omics_ce_loss: 1.3759	avg_modref_loss: 0.0342	avg_surv_loss: 0.6615
+batch 13	avg_bag_size: 4096.0000	avg_loss: 2.0886	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4182	avg_omics_ce_loss: 1.3685	avg_modref_loss: 0.0338	avg_surv_loss: 0.6633
+batch 14	avg_bag_size: 4096.0000	avg_loss: 2.1004	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4101	avg_omics_ce_loss: 1.3582	avg_modref_loss: 0.0330	avg_surv_loss: 0.6849
+batch 15	avg_bag_size: 4096.0000	avg_loss: 2.1074	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4063	avg_omics_ce_loss: 1.3520	avg_modref_loss: 0.0328	avg_surv_loss: 0.6963
+batch 16	avg_bag_size: 4096.0000	avg_loss: 2.1238	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4089	avg_omics_ce_loss: 1.3516	avg_modref_loss: 0.0324	avg_surv_loss: 0.7120
+batch 17	avg_bag_size: 4096.0000	avg_loss: 2.1038	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4114	avg_omics_ce_loss: 1.3510	avg_modref_loss: 0.0319	avg_surv_loss: 0.6916
+batch 18	avg_bag_size: 4096.0000	avg_loss: 2.0962	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4162	avg_omics_ce_loss: 1.3521	avg_modref_loss: 0.0316	avg_surv_loss: 0.6805
+batch 19	avg_bag_size: 4096.0000	avg_loss: 2.0773	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4153	avg_omics_ce_loss: 1.3482	avg_modref_loss: 0.0312	avg_surv_loss: 0.6644
+batch 20	avg_bag_size: 4096.0000	avg_loss: 2.0497	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4096	avg_omics_ce_loss: 1.3397	avg_modref_loss: 0.0310	avg_surv_loss: 0.6442
+batch 21	avg_bag_size: 4096.0000	avg_loss: 2.0339	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4074	avg_omics_ce_loss: 1.3362	avg_modref_loss: 0.0310	avg_surv_loss: 0.6310
+[head-select][wsi] Selected head=0 via SK loss: [3.450235605239868, 3.4553706645965576, 3.455547571182251, 3.4564599990844727, 3.456913709640503]
+[head-select][omics] Selected head=0 via SK loss: [3.465383291244507, 3.4680116176605225, 3.4679276943206787, 3.471121072769165, 3.467582941055298]
+[epoch-checkpoint] Saved completed epoch 6: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+#################################### 
+
+########## TRAIN Epoch: 7 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 2.1102	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3994	avg_omics_ce_loss: 1.4062	avg_modref_loss: 0.0263	avg_surv_loss: 0.6662
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.7023	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3216	avg_omics_ce_loss: 1.3278	avg_modref_loss: 0.0348	avg_surv_loss: 0.3429
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.8281	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3643	avg_omics_ce_loss: 1.3710	avg_modref_loss: 0.0313	avg_surv_loss: 0.4295
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.9198	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3985	avg_omics_ce_loss: 1.4050	avg_modref_loss: 0.0291	avg_surv_loss: 0.4848
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.8306	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4087	avg_omics_ce_loss: 1.4149	avg_modref_loss: 0.0269	avg_surv_loss: 0.3879
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.8986	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4500	avg_omics_ce_loss: 1.4559	avg_modref_loss: 0.0256	avg_surv_loss: 0.4161
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.8651	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4425	avg_omics_ce_loss: 1.4480	avg_modref_loss: 0.0254	avg_surv_loss: 0.3888
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.9828	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4365	avg_omics_ce_loss: 1.4417	avg_modref_loss: 0.0246	avg_surv_loss: 0.5137
+batch 8	avg_bag_size: 4096.0000	avg_loss: 2.0319	avg_wsi_instance_loss: 0.0346	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4379	avg_omics_ce_loss: 1.4424	avg_modref_loss: 0.0243	avg_surv_loss: 0.5626
+batch 9	avg_bag_size: 4096.0000	avg_loss: 2.0434	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4284	avg_omics_ce_loss: 1.4324	avg_modref_loss: 0.0240	avg_surv_loss: 0.5828
+batch 10	avg_bag_size: 4096.0000	avg_loss: 2.0517	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4301	avg_omics_ce_loss: 1.4336	avg_modref_loss: 0.0237	avg_surv_loss: 0.5903
+batch 11	avg_bag_size: 4096.0000	avg_loss: 2.0072	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4358	avg_omics_ce_loss: 1.4386	avg_modref_loss: 0.0230	avg_surv_loss: 0.5411
+batch 12	avg_bag_size: 4096.0000	avg_loss: 2.0139	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4406	avg_omics_ce_loss: 1.4426	avg_modref_loss: 0.0227	avg_surv_loss: 0.5427
+batch 13	avg_bag_size: 4096.0000	avg_loss: 2.0138	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4410	avg_omics_ce_loss: 1.4423	avg_modref_loss: 0.0225	avg_surv_loss: 0.5430
+batch 14	avg_bag_size: 4096.0000	avg_loss: 2.0014	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4415	avg_omics_ce_loss: 1.4417	avg_modref_loss: 0.0225	avg_surv_loss: 0.5311
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.9623	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4353	avg_omics_ce_loss: 1.4347	avg_modref_loss: 0.0224	avg_surv_loss: 0.4979
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.9704	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4299	avg_omics_ce_loss: 1.4283	avg_modref_loss: 0.0223	avg_surv_loss: 0.5123
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.9304	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4192	avg_omics_ce_loss: 1.4167	avg_modref_loss: 0.0219	avg_surv_loss: 0.4838
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.9026	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4071	avg_omics_ce_loss: 1.4036	avg_modref_loss: 0.0218	avg_surv_loss: 0.4681
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.9136	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4012	avg_omics_ce_loss: 1.3966	avg_modref_loss: 0.0216	avg_surv_loss: 0.4859
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.9674	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4057	avg_omics_ce_loss: 1.3997	avg_modref_loss: 0.0217	avg_surv_loss: 0.5362
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.9518	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4011	avg_omics_ce_loss: 1.3947	avg_modref_loss: 0.0216	avg_surv_loss: 0.5252
+[head-select][wsi] Selected head=0 via SK loss: [3.4479176998138428, 3.4549524784088135, 3.4537928104400635, 3.4558663368225098, 3.4558091163635254]
+[head-select][omics] Selected head=4 via SK loss: [3.4677584171295166, 3.4680426120758057, 3.4679160118103027, 3.4813661575317383, 3.467593193054199]
+[epoch-checkpoint] Saved completed epoch 7: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+#################################### 
+
+########## TRAIN Epoch: 8 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.5260	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4415	avg_omics_ce_loss: 1.4266	avg_modref_loss: 0.0186	avg_surv_loss: 0.0527
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.4719	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4169	avg_omics_ce_loss: 1.3977	avg_modref_loss: 0.0198	avg_surv_loss: 0.0336
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.5093	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4423	avg_omics_ce_loss: 1.4197	avg_modref_loss: 0.0183	avg_surv_loss: 0.0506
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.5172	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4550	avg_omics_ce_loss: 1.4274	avg_modref_loss: 0.0172	avg_surv_loss: 0.0457
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.5716	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4315	avg_omics_ce_loss: 1.3998	avg_modref_loss: 0.0165	avg_surv_loss: 0.1276
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.5586	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4243	avg_omics_ce_loss: 1.3874	avg_modref_loss: 0.0163	avg_surv_loss: 0.1256
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.5412	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4191	avg_omics_ce_loss: 1.3766	avg_modref_loss: 0.0166	avg_surv_loss: 0.1145
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.5680	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4087	avg_omics_ce_loss: 1.3605	avg_modref_loss: 0.0164	avg_surv_loss: 0.1555
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.6639	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4176	avg_omics_ce_loss: 1.3619	avg_modref_loss: 0.0165	avg_surv_loss: 0.2469
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.6188	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3939	avg_omics_ce_loss: 1.3330	avg_modref_loss: 0.0163	avg_surv_loss: 0.2270
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.6218	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3931	avg_omics_ce_loss: 1.3249	avg_modref_loss: 0.0160	avg_surv_loss: 0.2351
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.6050	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4009	avg_omics_ce_loss: 1.3240	avg_modref_loss: 0.0155	avg_surv_loss: 0.2156
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.6442	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4114	avg_omics_ce_loss: 1.3248	avg_modref_loss: 0.0155	avg_surv_loss: 0.2483
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.6174	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4020	avg_omics_ce_loss: 1.3087	avg_modref_loss: 0.0158	avg_surv_loss: 0.2346
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.6019	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3939	avg_omics_ce_loss: 1.2936	avg_modref_loss: 0.0156	avg_surv_loss: 0.2311
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.6335	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3995	avg_omics_ce_loss: 1.2900	avg_modref_loss: 0.0154	avg_surv_loss: 0.2610
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.6154	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.4015	avg_omics_ce_loss: 1.2836	avg_modref_loss: 0.0150	avg_surv_loss: 0.2457
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.6429	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3918	avg_omics_ce_loss: 1.2678	avg_modref_loss: 0.0148	avg_surv_loss: 0.2863
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.6269	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3938	avg_omics_ce_loss: 1.2617	avg_modref_loss: 0.0145	avg_surv_loss: 0.2718
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.6335	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3906	avg_omics_ce_loss: 1.2516	avg_modref_loss: 0.0144	avg_surv_loss: 0.2854
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.6410	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3973	avg_omics_ce_loss: 1.2496	avg_modref_loss: 0.0143	avg_surv_loss: 0.2908
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.6274	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0347	avg_wsi_ce_loss: 1.3903	avg_omics_ce_loss: 1.2409	avg_modref_loss: 0.0142	avg_surv_loss: 0.2849
+[head-select][wsi] Selected head=0 via SK loss: [3.4408953189849854, 3.4518895149230957, 3.453413486480713, 3.4532973766326904, 3.4523820877075195]
+[head-select][omics] Selected head=1 via SK loss: [3.4766995906829834, 3.4679901599884033, 3.4681434631347656, 3.4844369888305664, 3.4751791954040527]
+[epoch-checkpoint] Saved completed epoch 8: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+#################################### 
+
+########## TRAIN Epoch: 9 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.4323	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3769	avg_omics_ce_loss: 1.3806	avg_modref_loss: 0.0106	avg_surv_loss: 0.0163
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.4244	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3773	avg_omics_ce_loss: 1.3789	avg_modref_loss: 0.0096	avg_surv_loss: 0.0179
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.4316	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3941	avg_omics_ce_loss: 1.3944	avg_modref_loss: 0.0090	avg_surv_loss: 0.0119
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.4966	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.4282	avg_omics_ce_loss: 1.4265	avg_modref_loss: 0.0092	avg_surv_loss: 0.0409
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.6224	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.4283	avg_omics_ce_loss: 1.4244	avg_modref_loss: 0.0096	avg_surv_loss: 0.1694
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.5999	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.4361	avg_omics_ce_loss: 1.4303	avg_modref_loss: 0.0096	avg_surv_loss: 0.1412
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.5653	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.4200	avg_omics_ce_loss: 1.4118	avg_modref_loss: 0.0095	avg_surv_loss: 0.1222
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.6435	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.4268	avg_omics_ce_loss: 1.4158	avg_modref_loss: 0.0094	avg_surv_loss: 0.1959
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.6080	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.4151	avg_omics_ce_loss: 1.4017	avg_modref_loss: 0.0093	avg_surv_loss: 0.1742
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.6425	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.4107	avg_omics_ce_loss: 1.3943	avg_modref_loss: 0.0090	avg_surv_loss: 0.2134
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.6972	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.4164	avg_omics_ce_loss: 1.3963	avg_modref_loss: 0.0089	avg_surv_loss: 0.2650
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.7003	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3997	avg_omics_ce_loss: 1.3772	avg_modref_loss: 0.0088	avg_surv_loss: 0.2866
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.7662	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3895	avg_omics_ce_loss: 1.3642	avg_modref_loss: 0.0087	avg_surv_loss: 0.3631
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.7443	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3845	avg_omics_ce_loss: 1.3564	avg_modref_loss: 0.0088	avg_surv_loss: 0.3481
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.7182	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3836	avg_omics_ce_loss: 1.3521	avg_modref_loss: 0.0087	avg_surv_loss: 0.3250
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.8299	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3764	avg_omics_ce_loss: 1.3420	avg_modref_loss: 0.0086	avg_surv_loss: 0.4447
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.7896	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3639	avg_omics_ce_loss: 1.3271	avg_modref_loss: 0.0085	avg_surv_loss: 0.4185
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.7910	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3696	avg_omics_ce_loss: 1.3289	avg_modref_loss: 0.0083	avg_surv_loss: 0.4165
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.7694	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3642	avg_omics_ce_loss: 1.3205	avg_modref_loss: 0.0082	avg_surv_loss: 0.4013
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.8182	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3643	avg_omics_ce_loss: 1.3170	avg_modref_loss: 0.0082	avg_surv_loss: 0.4520
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.8018	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3716	avg_omics_ce_loss: 1.3202	avg_modref_loss: 0.0081	avg_surv_loss: 0.4307
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.7972	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3766	avg_omics_ce_loss: 1.3232	avg_modref_loss: 0.0081	avg_surv_loss: 0.4219
+[head-select][wsi] Selected head=0 via SK loss: [3.4388272762298584, 3.4505021572113037, 3.451460838317871, 3.4537010192871094, 3.4536032676696777]
+[head-select][omics] Selected head=2 via SK loss: [3.47963547706604, 3.4756147861480713, 3.468101739883423, 3.4848272800445557, 3.494366407394409]
+[epoch-checkpoint] Saved completed epoch 9: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+#################################### 
+
+########## TRAIN Epoch: 10 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.6991	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3635	avg_omics_ce_loss: 1.3682	avg_modref_loss: 0.0071	avg_surv_loss: 0.2969
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.4540	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.2618	avg_omics_ce_loss: 1.2668	avg_modref_loss: 0.0067	avg_surv_loss: 0.1619
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.4168	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.2789	avg_omics_ce_loss: 1.2807	avg_modref_loss: 0.0065	avg_surv_loss: 0.1122
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.4129	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.2994	avg_omics_ce_loss: 1.2986	avg_modref_loss: 0.0064	avg_surv_loss: 0.0862
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.4373	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3223	avg_omics_ce_loss: 1.3156	avg_modref_loss: 0.0069	avg_surv_loss: 0.0923
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.4158	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3199	avg_omics_ce_loss: 1.3083	avg_modref_loss: 0.0067	avg_surv_loss: 0.0769
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.4668	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3327	avg_omics_ce_loss: 1.3140	avg_modref_loss: 0.0065	avg_surv_loss: 0.1171
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.5054	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3236	avg_omics_ce_loss: 1.2978	avg_modref_loss: 0.0064	avg_surv_loss: 0.1691
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.5300	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3385	avg_omics_ce_loss: 1.3041	avg_modref_loss: 0.0066	avg_surv_loss: 0.1839
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.5524	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0348	avg_wsi_ce_loss: 1.3505	avg_omics_ce_loss: 1.3071	avg_modref_loss: 0.0068	avg_surv_loss: 0.1976
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.5393	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3511	avg_omics_ce_loss: 1.2990	avg_modref_loss: 0.0067	avg_surv_loss: 0.1889
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.5422	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3643	avg_omics_ce_loss: 1.3014	avg_modref_loss: 0.0067	avg_surv_loss: 0.1845
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.5383	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3674	avg_omics_ce_loss: 1.2951	avg_modref_loss: 0.0066	avg_surv_loss: 0.1813
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.5143	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3557	avg_omics_ce_loss: 1.2757	avg_modref_loss: 0.0066	avg_surv_loss: 0.1733
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.5213	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3623	avg_omics_ce_loss: 1.2720	avg_modref_loss: 0.0066	avg_surv_loss: 0.1793
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.5138	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3680	avg_omics_ce_loss: 1.2673	avg_modref_loss: 0.0066	avg_surv_loss: 0.1706
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.5128	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3672	avg_omics_ce_loss: 1.2572	avg_modref_loss: 0.0066	avg_surv_loss: 0.1755
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.4951	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3635	avg_omics_ce_loss: 1.2452	avg_modref_loss: 0.0064	avg_surv_loss: 0.1659
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.4831	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3630	avg_omics_ce_loss: 1.2356	avg_modref_loss: 0.0065	avg_surv_loss: 0.1583
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.4832	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3600	avg_omics_ce_loss: 1.2243	avg_modref_loss: 0.0066	avg_surv_loss: 0.1659
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.5086	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3619	avg_omics_ce_loss: 1.2171	avg_modref_loss: 0.0065	avg_surv_loss: 0.1943
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.5032	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3621	avg_omics_ce_loss: 1.2134	avg_modref_loss: 0.0065	avg_surv_loss: 0.1903
+[head-select][wsi] Selected head=0 via SK loss: [3.4361770153045654, 3.449718713760376, 3.4507901668548584, 3.452960968017578, 3.4527225494384766]
+[head-select][omics] Selected head=2 via SK loss: [3.4797797203063965, 3.4953041076660156, 3.478828191757202, 3.484905481338501, 3.498875379562378]
+[epoch-checkpoint] Saved completed epoch 10: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+########## TRAIN Epoch: 11 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.0840	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.1976	avg_omics_ce_loss: 0.8982	avg_modref_loss: 0.0057	avg_surv_loss: 0.0000
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.1829	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3238	avg_omics_ce_loss: 0.9861	avg_modref_loss: 0.0065	avg_surv_loss: 0.0003
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.3083	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3816	avg_omics_ce_loss: 1.0241	avg_modref_loss: 0.0066	avg_surv_loss: 0.0806
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.4261	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3606	avg_omics_ce_loss: 1.0038	avg_modref_loss: 0.0063	avg_surv_loss: 0.2162
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.3772	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3578	avg_omics_ce_loss: 0.9972	avg_modref_loss: 0.0060	avg_surv_loss: 0.1738
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.3368	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3475	avg_omics_ce_loss: 0.9852	avg_modref_loss: 0.0065	avg_surv_loss: 0.1456
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.3210	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3540	avg_omics_ce_loss: 0.9856	avg_modref_loss: 0.0062	avg_surv_loss: 0.1248
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.3238	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3526	avg_omics_ce_loss: 0.9807	avg_modref_loss: 0.0061	avg_surv_loss: 0.1317
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.5544	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3461	avg_omics_ce_loss: 0.9722	avg_modref_loss: 0.0060	avg_surv_loss: 0.3705
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.5906	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3409	avg_omics_ce_loss: 0.9647	avg_modref_loss: 0.0061	avg_surv_loss: 0.4119
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.6038	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3504	avg_omics_ce_loss: 0.9673	avg_modref_loss: 0.0064	avg_surv_loss: 0.4196
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.6159	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3622	avg_omics_ce_loss: 0.9719	avg_modref_loss: 0.0064	avg_surv_loss: 0.4240
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.6386	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3489	avg_omics_ce_loss: 0.9597	avg_modref_loss: 0.0063	avg_surv_loss: 0.4587
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.6003	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3448	avg_omics_ce_loss: 0.9537	avg_modref_loss: 0.0062	avg_surv_loss: 0.4259
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.5726	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3477	avg_omics_ce_loss: 0.9528	avg_modref_loss: 0.0062	avg_surv_loss: 0.3975
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.5714	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3533	avg_omics_ce_loss: 0.9538	avg_modref_loss: 0.0061	avg_surv_loss: 0.3924
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.5434	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0349	avg_wsi_ce_loss: 1.3494	avg_omics_ce_loss: 0.9485	avg_modref_loss: 0.0059	avg_surv_loss: 0.3694
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.5183	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3459	avg_omics_ce_loss: 0.9437	avg_modref_loss: 0.0060	avg_surv_loss: 0.3488
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.5738	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3428	avg_omics_ce_loss: 0.9391	avg_modref_loss: 0.0059	avg_surv_loss: 0.4075
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.5667	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3449	avg_omics_ce_loss: 0.9381	avg_modref_loss: 0.0059	avg_surv_loss: 0.4002
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.5591	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3444	avg_omics_ce_loss: 0.9355	avg_modref_loss: 0.0058	avg_surv_loss: 0.3945
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.5529	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3469	avg_omics_ce_loss: 0.9361	avg_modref_loss: 0.0058	avg_surv_loss: 0.3864
+[head-select][wsi] Selected head=0 via SK loss: [3.4380762577056885, 3.4498393535614014, 3.448906421661377, 3.4522781372070312, 3.4513559341430664]
+[head-select][omics] Selected head=0 via SK loss: [3.4798429012298584, 3.500216484069824, 3.513104200363159, 3.485034704208374, 3.4995477199554443]
+[epoch-checkpoint] Saved completed epoch 11: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+########## TRAIN Epoch: 12 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.8064	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.4310	avg_omics_ce_loss: 1.4090	avg_modref_loss: 0.0060	avg_surv_loss: 0.3501
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.6197	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.4061	avg_omics_ce_loss: 1.3841	avg_modref_loss: 0.0059	avg_surv_loss: 0.1971
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.5419	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3981	avg_omics_ce_loss: 1.3735	avg_modref_loss: 0.0061	avg_surv_loss: 0.1314
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.4944	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3818	avg_omics_ce_loss: 1.3547	avg_modref_loss: 0.0059	avg_surv_loss: 0.0985
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.4604	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3328	avg_omics_ce_loss: 1.3027	avg_modref_loss: 0.0056	avg_surv_loss: 0.1168
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.4675	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3488	avg_omics_ce_loss: 1.3135	avg_modref_loss: 0.0059	avg_surv_loss: 0.1117
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.4670	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3593	avg_omics_ce_loss: 1.3183	avg_modref_loss: 0.0056	avg_surv_loss: 0.1019
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.5392	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3623	avg_omics_ce_loss: 1.3139	avg_modref_loss: 0.0056	avg_surv_loss: 0.1758
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.5414	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3476	avg_omics_ce_loss: 1.2932	avg_modref_loss: 0.0056	avg_surv_loss: 0.1963
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.5292	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3554	avg_omics_ce_loss: 1.2927	avg_modref_loss: 0.0054	avg_surv_loss: 0.1794
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.5198	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3529	avg_omics_ce_loss: 1.2826	avg_modref_loss: 0.0053	avg_surv_loss: 0.1769
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.5105	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3632	avg_omics_ce_loss: 1.2839	avg_modref_loss: 0.0052	avg_surv_loss: 0.1624
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.5164	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3601	avg_omics_ce_loss: 1.2729	avg_modref_loss: 0.0051	avg_surv_loss: 0.1745
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.5065	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3683	avg_omics_ce_loss: 1.2707	avg_modref_loss: 0.0050	avg_surv_loss: 0.1620
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.5232	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3619	avg_omics_ce_loss: 1.2564	avg_modref_loss: 0.0049	avg_surv_loss: 0.1896
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.5134	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3626	avg_omics_ce_loss: 1.2482	avg_modref_loss: 0.0048	avg_surv_loss: 0.1829
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.4982	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3487	avg_omics_ce_loss: 1.2282	avg_modref_loss: 0.0047	avg_surv_loss: 0.1850
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.4776	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3419	avg_omics_ce_loss: 1.2136	avg_modref_loss: 0.0046	avg_surv_loss: 0.1755
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.4652	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3357	avg_omics_ce_loss: 1.1999	avg_modref_loss: 0.0046	avg_surv_loss: 0.1724
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.4864	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3324	avg_omics_ce_loss: 1.1886	avg_modref_loss: 0.0045	avg_surv_loss: 0.2012
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.4746	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3341	avg_omics_ce_loss: 1.1813	avg_modref_loss: 0.0044	avg_surv_loss: 0.1925
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.4953	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0350	avg_wsi_ce_loss: 1.3319	avg_omics_ce_loss: 1.1760	avg_modref_loss: 0.0044	avg_surv_loss: 0.2167
+[head-select][wsi] Selected head=0 via SK loss: [3.4244296550750732, 3.4450364112854004, 3.441749334335327, 3.4477643966674805, 3.4456536769866943]
+[head-select][omics] Selected head=3 via SK loss: [3.4936225414276123, 3.5010106563568115, 3.5302770137786865, 3.484933614730835, 3.4993653297424316]
+[epoch-checkpoint] Saved completed epoch 12: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+########## TRAIN Epoch: 13 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.5558	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.3187	avg_omics_ce_loss: 1.1410	avg_modref_loss: 0.0032	avg_surv_loss: 0.2905
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.4575	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.3419	avg_omics_ce_loss: 1.1629	avg_modref_loss: 0.0031	avg_surv_loss: 0.1782
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.3704	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.3173	avg_omics_ce_loss: 1.1377	avg_modref_loss: 0.0033	avg_surv_loss: 0.1188
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.3657	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.3056	avg_omics_ce_loss: 1.1216	avg_modref_loss: 0.0031	avg_surv_loss: 0.1252
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.3388	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.3072	avg_omics_ce_loss: 1.1163	avg_modref_loss: 0.0030	avg_surv_loss: 0.1019
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.3178	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.3079	avg_omics_ce_loss: 1.1097	avg_modref_loss: 0.0029	avg_surv_loss: 0.0850
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.3686	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.3156	avg_omics_ce_loss: 1.1078	avg_modref_loss: 0.0031	avg_surv_loss: 0.1312
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.3469	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.3152	avg_omics_ce_loss: 1.0996	avg_modref_loss: 0.0031	avg_surv_loss: 0.1148
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.3286	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.2985	avg_omics_ce_loss: 1.0786	avg_modref_loss: 0.0030	avg_surv_loss: 0.1160
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.3207	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.2999	avg_omics_ce_loss: 1.0718	avg_modref_loss: 0.0030	avg_surv_loss: 0.1097
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.4556	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.3053	avg_omics_ce_loss: 1.0682	avg_modref_loss: 0.0029	avg_surv_loss: 0.2444
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.4496	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.3060	avg_omics_ce_loss: 1.0610	avg_modref_loss: 0.0029	avg_surv_loss: 0.2421
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.5216	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.2951	avg_omics_ce_loss: 1.0458	avg_modref_loss: 0.0029	avg_surv_loss: 0.3263
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.5000	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.2993	avg_omics_ce_loss: 1.0420	avg_modref_loss: 0.0029	avg_surv_loss: 0.3049
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.4755	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.2965	avg_omics_ce_loss: 1.0335	avg_modref_loss: 0.0029	avg_surv_loss: 0.2865
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.5511	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.3063	avg_omics_ce_loss: 1.0341	avg_modref_loss: 0.0028	avg_surv_loss: 0.3562
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.5409	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.3093	avg_omics_ce_loss: 1.0300	avg_modref_loss: 0.0028	avg_surv_loss: 0.3469
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.5232	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.3066	avg_omics_ce_loss: 1.0221	avg_modref_loss: 0.0028	avg_surv_loss: 0.3349
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.5875	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.3015	avg_omics_ce_loss: 1.0128	avg_modref_loss: 0.0028	avg_surv_loss: 0.4057
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.5761	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.3140	avg_omics_ce_loss: 1.0160	avg_modref_loss: 0.0028	avg_surv_loss: 0.3869
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.5723	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.3157	avg_omics_ce_loss: 1.0121	avg_modref_loss: 0.0028	avg_surv_loss: 0.3844
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.5637	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0351	avg_wsi_ce_loss: 1.3159	avg_omics_ce_loss: 1.0100	avg_modref_loss: 0.0028	avg_surv_loss: 0.3765
+[head-select][wsi] Selected head=0 via SK loss: [3.417348623275757, 3.448289155960083, 3.4500694274902344, 3.4526827335357666, 3.450654983520508]
+[head-select][omics] Selected head=4 via SK loss: [3.5224807262420654, 3.5010976791381836, 3.5330512523651123, 3.501070499420166, 3.49960994720459]
+[epoch-checkpoint] Saved completed epoch 13: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+########## TRAIN Epoch: 14 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.2018	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.3056	avg_omics_ce_loss: 0.9901	avg_modref_loss: 0.0025	avg_surv_loss: 0.0186
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.1614	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.2801	avg_omics_ce_loss: 0.9702	avg_modref_loss: 0.0022	avg_surv_loss: 0.0095
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.1900	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.3199	avg_omics_ce_loss: 0.9995	avg_modref_loss: 0.0022	avg_surv_loss: 0.0064
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.1759	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.3035	avg_omics_ce_loss: 0.9853	avg_modref_loss: 0.0022	avg_surv_loss: 0.0048
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.6902	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.2928	avg_omics_ce_loss: 0.9758	avg_modref_loss: 0.0022	avg_surv_loss: 0.5309
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.6116	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.2783	avg_omics_ce_loss: 0.9623	avg_modref_loss: 0.0024	avg_surv_loss: 0.4674
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.5657	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.3019	avg_omics_ce_loss: 0.9770	avg_modref_loss: 0.0024	avg_surv_loss: 0.4006
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.5923	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.3188	avg_omics_ce_loss: 0.9872	avg_modref_loss: 0.0024	avg_surv_loss: 0.4146
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.5440	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.3115	avg_omics_ce_loss: 0.9787	avg_modref_loss: 0.0025	avg_surv_loss: 0.3749
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.5048	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.3099	avg_omics_ce_loss: 0.9747	avg_modref_loss: 0.0024	avg_surv_loss: 0.3374
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.4635	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.3001	avg_omics_ce_loss: 0.9643	avg_modref_loss: 0.0024	avg_surv_loss: 0.3068
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.4353	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.2993	avg_omics_ce_loss: 0.9610	avg_modref_loss: 0.0024	avg_surv_loss: 0.2812
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.4660	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.3026	avg_omics_ce_loss: 0.9601	avg_modref_loss: 0.0024	avg_surv_loss: 0.3098
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.4449	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.3022	avg_omics_ce_loss: 0.9566	avg_modref_loss: 0.0025	avg_surv_loss: 0.2911
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.4337	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.3077	avg_omics_ce_loss: 0.9575	avg_modref_loss: 0.0024	avg_surv_loss: 0.2771
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.4474	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.3098	avg_omics_ce_loss: 0.9559	avg_modref_loss: 0.0024	avg_surv_loss: 0.2899
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.4274	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.3084	avg_omics_ce_loss: 0.9520	avg_modref_loss: 0.0024	avg_surv_loss: 0.2729
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.4095	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.3073	avg_omics_ce_loss: 0.9483	avg_modref_loss: 0.0024	avg_surv_loss: 0.2578
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.3971	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.3041	avg_omics_ce_loss: 0.9429	avg_modref_loss: 0.0024	avg_surv_loss: 0.2490
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.4023	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.3009	avg_omics_ce_loss: 0.9378	avg_modref_loss: 0.0024	avg_surv_loss: 0.2587
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.3862	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.2978	avg_omics_ce_loss: 0.9330	avg_modref_loss: 0.0024	avg_surv_loss: 0.2469
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.3828	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.3002	avg_omics_ce_loss: 0.9334	avg_modref_loss: 0.0023	avg_surv_loss: 0.2419
+[head-select][wsi] Selected head=0 via SK loss: [3.4100308418273926, 3.4448862075805664, 3.4446239471435547, 3.4464879035949707, 3.4466452598571777]
+[head-select][omics] Selected head=1 via SK loss: [3.5280416011810303, 3.5009615421295166, 3.5333001613616943, 3.5283515453338623, 3.51239013671875]
+[epoch-checkpoint] Saved completed epoch 14: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+########## TRAIN Epoch: 15 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.2843	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.2838	avg_omics_ce_loss: 1.1448	avg_modref_loss: 0.0014	avg_surv_loss: 0.0348
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.8872	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.2602	avg_omics_ce_loss: 1.1218	avg_modref_loss: 0.0016	avg_surv_loss: 0.6696
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.8251	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.2370	avg_omics_ce_loss: 1.0990	avg_modref_loss: 0.0016	avg_surv_loss: 0.6334
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.6836	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0352	avg_wsi_ce_loss: 1.2480	avg_omics_ce_loss: 1.1067	avg_modref_loss: 0.0016	avg_surv_loss: 0.4796
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.5997	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2555	avg_omics_ce_loss: 1.1095	avg_modref_loss: 0.0016	avg_surv_loss: 0.3922
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.5365	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2603	avg_omics_ce_loss: 1.1096	avg_modref_loss: 0.0016	avg_surv_loss: 0.3278
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.4983	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2636	avg_omics_ce_loss: 1.1072	avg_modref_loss: 0.0016	avg_surv_loss: 0.2874
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.4604	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2656	avg_omics_ce_loss: 1.1033	avg_modref_loss: 0.0015	avg_surv_loss: 0.2515
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.5324	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2775	avg_omics_ce_loss: 1.1069	avg_modref_loss: 0.0015	avg_surv_loss: 0.3165
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.4858	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2634	avg_omics_ce_loss: 1.0887	avg_modref_loss: 0.0015	avg_surv_loss: 0.2848
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.5488	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2604	avg_omics_ce_loss: 1.0793	avg_modref_loss: 0.0015	avg_surv_loss: 0.3547
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.5063	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2502	avg_omics_ce_loss: 1.0638	avg_modref_loss: 0.0015	avg_surv_loss: 0.3255
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.4835	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2558	avg_omics_ce_loss: 1.0611	avg_modref_loss: 0.0015	avg_surv_loss: 0.3005
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.4985	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2644	avg_omics_ce_loss: 1.0601	avg_modref_loss: 0.0017	avg_surv_loss: 0.3120
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.4690	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2589	avg_omics_ce_loss: 1.0488	avg_modref_loss: 0.0017	avg_surv_loss: 0.2914
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.4645	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2688	avg_omics_ce_loss: 1.0491	avg_modref_loss: 0.0017	avg_surv_loss: 0.2810
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.4466	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2717	avg_omics_ce_loss: 1.0444	avg_modref_loss: 0.0017	avg_surv_loss: 0.2645
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.4351	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2796	avg_omics_ce_loss: 1.0434	avg_modref_loss: 0.0017	avg_surv_loss: 0.2498
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.4238	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2844	avg_omics_ce_loss: 1.0402	avg_modref_loss: 0.0016	avg_surv_loss: 0.2371
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.4307	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2908	avg_omics_ce_loss: 1.0383	avg_modref_loss: 0.0016	avg_surv_loss: 0.2421
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.4099	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2831	avg_omics_ce_loss: 1.0267	avg_modref_loss: 0.0016	avg_surv_loss: 0.2312
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.4042	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2834	avg_omics_ce_loss: 1.0241	avg_modref_loss: 0.0016	avg_surv_loss: 0.2265
+[head-select][wsi] Selected head=0 via SK loss: [3.4063291549682617, 3.4436793327331543, 3.4420523643493652, 3.4453914165496826, 3.44808292388916]
+[head-select][omics] Selected head=1 via SK loss: [3.528373956680298, 3.513500452041626, 3.533186197280884, 3.532520294189453, 3.535365343093872]
+[epoch-checkpoint] Saved completed epoch 15: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+########## TRAIN Epoch: 16 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.1483	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.3173	avg_omics_ce_loss: 0.9086	avg_modref_loss: 0.0018	avg_surv_loss: 0.0000
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.0908	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2459	avg_omics_ce_loss: 0.8564	avg_modref_loss: 0.0018	avg_surv_loss: 0.0129
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.0761	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2396	avg_omics_ce_loss: 0.8478	avg_modref_loss: 0.0016	avg_surv_loss: 0.0086
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.1421	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2941	avg_omics_ce_loss: 0.8806	avg_modref_loss: 0.0016	avg_surv_loss: 0.0280
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.1905	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.3261	avg_omics_ce_loss: 0.8991	avg_modref_loss: 0.0016	avg_surv_loss: 0.0529
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.1841	avg_wsi_instance_loss: 0.0345	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.3317	avg_omics_ce_loss: 0.8999	avg_modref_loss: 0.0015	avg_surv_loss: 0.0445
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.1699	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.3219	avg_omics_ce_loss: 0.8908	avg_modref_loss: 0.0015	avg_surv_loss: 0.0382
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.1618	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.3206	avg_omics_ce_loss: 0.8871	avg_modref_loss: 0.0015	avg_surv_loss: 0.0334
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.1927	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.3090	avg_omics_ce_loss: 0.8771	avg_modref_loss: 0.0016	avg_surv_loss: 0.0758
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.1742	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2859	avg_omics_ce_loss: 0.8594	avg_modref_loss: 0.0016	avg_surv_loss: 0.0766
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.1601	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2795	avg_omics_ce_loss: 0.8529	avg_modref_loss: 0.0016	avg_surv_loss: 0.0696
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.1817	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2779	avg_omics_ce_loss: 0.8498	avg_modref_loss: 0.0015	avg_surv_loss: 0.0941
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.1771	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2732	avg_omics_ce_loss: 0.8445	avg_modref_loss: 0.0015	avg_surv_loss: 0.0936
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.1598	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0353	avg_wsi_ce_loss: 1.2587	avg_omics_ce_loss: 0.8334	avg_modref_loss: 0.0015	avg_surv_loss: 0.0896
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.1508	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2557	avg_omics_ce_loss: 0.8295	avg_modref_loss: 0.0015	avg_surv_loss: 0.0844
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.2145	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2617	avg_omics_ce_loss: 0.8316	avg_modref_loss: 0.0015	avg_surv_loss: 0.1434
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.2096	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2668	avg_omics_ce_loss: 0.8332	avg_modref_loss: 0.0014	avg_surv_loss: 0.1354
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.2006	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2586	avg_omics_ce_loss: 0.8263	avg_modref_loss: 0.0014	avg_surv_loss: 0.1344
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.1974	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2636	avg_omics_ce_loss: 0.8278	avg_modref_loss: 0.0014	avg_surv_loss: 0.1273
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.3231	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2683	avg_omics_ce_loss: 0.8290	avg_modref_loss: 0.0015	avg_surv_loss: 0.2503
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.3270	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2701	avg_omics_ce_loss: 0.8287	avg_modref_loss: 0.0015	avg_surv_loss: 0.2538
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.3244	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2681	avg_omics_ce_loss: 0.8268	avg_modref_loss: 0.0015	avg_surv_loss: 0.2529
+[head-select][wsi] Selected head=0 via SK loss: [3.4045393466949463, 3.447190284729004, 3.4442782402038574, 3.447399854660034, 3.4451847076416016]
+[head-select][omics] Selected head=0 via SK loss: [3.5285942554473877, 3.544018507003784, 3.5334510803222656, 3.5330705642700195, 3.539959192276001]
+[epoch-checkpoint] Saved completed epoch 16: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+########## TRAIN Epoch: 17 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.1883	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.3486	avg_omics_ce_loss: 0.9564	avg_modref_loss: 0.0017	avg_surv_loss: 0.0005
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.0807	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2321	avg_omics_ce_loss: 0.8735	avg_modref_loss: 0.0016	avg_surv_loss: 0.0012
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.7191	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2406	avg_omics_ce_loss: 0.8780	avg_modref_loss: 0.0016	avg_surv_loss: 0.6360
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.5365	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2104	avg_omics_ce_loss: 0.8551	avg_modref_loss: 0.0016	avg_surv_loss: 0.4771
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.4652	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2396	avg_omics_ce_loss: 0.8734	avg_modref_loss: 0.0016	avg_surv_loss: 0.3837
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.4146	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2570	avg_omics_ce_loss: 0.8848	avg_modref_loss: 0.0016	avg_surv_loss: 0.3199
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.3907	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2704	avg_omics_ce_loss: 0.8923	avg_modref_loss: 0.0017	avg_surv_loss: 0.2839
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.3571	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2674	avg_omics_ce_loss: 0.8892	avg_modref_loss: 0.0016	avg_surv_loss: 0.2543
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.3171	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2556	avg_omics_ce_loss: 0.8791	avg_modref_loss: 0.0016	avg_surv_loss: 0.2260
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.3408	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2691	avg_omics_ce_loss: 0.8864	avg_modref_loss: 0.0016	avg_surv_loss: 0.2381
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.3029	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2510	avg_omics_ce_loss: 0.8719	avg_modref_loss: 0.0015	avg_surv_loss: 0.2172
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.3041	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2469	avg_omics_ce_loss: 0.8672	avg_modref_loss: 0.0015	avg_surv_loss: 0.2233
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.3386	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2579	avg_omics_ce_loss: 0.8726	avg_modref_loss: 0.0015	avg_surv_loss: 0.2486
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.3134	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2508	avg_omics_ce_loss: 0.8658	avg_modref_loss: 0.0015	avg_surv_loss: 0.2309
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.3066	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2509	avg_omics_ce_loss: 0.8638	avg_modref_loss: 0.0015	avg_surv_loss: 0.2254
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.2873	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2447	avg_omics_ce_loss: 0.8580	avg_modref_loss: 0.0015	avg_surv_loss: 0.2114
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.2691	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2394	avg_omics_ce_loss: 0.8526	avg_modref_loss: 0.0015	avg_surv_loss: 0.1990
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.2600	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2424	avg_omics_ce_loss: 0.8528	avg_modref_loss: 0.0015	avg_surv_loss: 0.1886
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.2820	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2475	avg_omics_ce_loss: 0.8543	avg_modref_loss: 0.0015	avg_surv_loss: 0.2067
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.3395	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2544	avg_omics_ce_loss: 0.8570	avg_modref_loss: 0.0014	avg_surv_loss: 0.2598
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.3311	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2605	avg_omics_ce_loss: 0.8592	avg_modref_loss: 0.0014	avg_surv_loss: 0.2475
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.3225	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2564	avg_omics_ce_loss: 0.8557	avg_modref_loss: 0.0014	avg_surv_loss: 0.2424
+[head-select][wsi] Selected head=0 via SK loss: [3.3910820484161377, 3.43455171585083, 3.4356534481048584, 3.4376678466796875, 3.4351959228515625]
+[head-select][omics] Selected head=3 via SK loss: [3.5376760959625244, 3.556044101715088, 3.533463954925537, 3.533188819885254, 3.540781259536743]
+[epoch-checkpoint] Saved completed epoch 17: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+########## TRAIN Epoch: 18 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.3016	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2024	avg_omics_ce_loss: 0.8108	avg_modref_loss: 0.0017	avg_surv_loss: 0.2597
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.5083	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2500	avg_omics_ce_loss: 0.8416	avg_modref_loss: 0.0027	avg_surv_loss: 0.4355
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.3739	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2485	avg_omics_ce_loss: 0.8415	avg_modref_loss: 0.0023	avg_surv_loss: 0.3049
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.3290	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2823	avg_omics_ce_loss: 0.8646	avg_modref_loss: 0.0020	avg_surv_loss: 0.2287
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.2512	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2455	avg_omics_ce_loss: 0.8410	avg_modref_loss: 0.0019	avg_surv_loss: 0.1830
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.2324	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2607	avg_omics_ce_loss: 0.8508	avg_modref_loss: 0.0017	avg_surv_loss: 0.1527
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.2431	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2582	avg_omics_ce_loss: 0.8488	avg_modref_loss: 0.0018	avg_surv_loss: 0.1641
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.2252	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2621	avg_omics_ce_loss: 0.8510	avg_modref_loss: 0.0017	avg_surv_loss: 0.1440
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.2111	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2597	avg_omics_ce_loss: 0.8490	avg_modref_loss: 0.0016	avg_surv_loss: 0.1329
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.1790	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2346	avg_omics_ce_loss: 0.8318	avg_modref_loss: 0.0016	avg_surv_loss: 0.1208
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.1604	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2265	avg_omics_ce_loss: 0.8259	avg_modref_loss: 0.0016	avg_surv_loss: 0.1098
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.1545	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2315	avg_omics_ce_loss: 0.8286	avg_modref_loss: 0.0015	avg_surv_loss: 0.1007
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.2501	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2427	avg_omics_ce_loss: 0.8353	avg_modref_loss: 0.0016	avg_surv_loss: 0.1864
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.3031	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2454	avg_omics_ce_loss: 0.8366	avg_modref_loss: 0.0016	avg_surv_loss: 0.2379
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.3026	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2510	avg_omics_ce_loss: 0.8397	avg_modref_loss: 0.0016	avg_surv_loss: 0.2334
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.2937	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2529	avg_omics_ce_loss: 0.8403	avg_modref_loss: 0.0015	avg_surv_loss: 0.2225
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.2976	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2550	avg_omics_ce_loss: 0.8407	avg_modref_loss: 0.0015	avg_surv_loss: 0.2257
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.2956	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2565	avg_omics_ce_loss: 0.8410	avg_modref_loss: 0.0015	avg_surv_loss: 0.2230
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.2813	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2532	avg_omics_ce_loss: 0.8380	avg_modref_loss: 0.0015	avg_surv_loss: 0.2113
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.2683	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2477	avg_omics_ce_loss: 0.8337	avg_modref_loss: 0.0015	avg_surv_loss: 0.2035
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.2862	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2451	avg_omics_ce_loss: 0.8313	avg_modref_loss: 0.0015	avg_surv_loss: 0.2243
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.2819	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0354	avg_wsi_ce_loss: 1.2452	avg_omics_ce_loss: 0.8311	avg_modref_loss: 0.0015	avg_surv_loss: 0.2197
+[head-select][wsi] Selected head=0 via SK loss: [3.396205425262451, 3.439551591873169, 3.440706253051758, 3.442793130874634, 3.4411191940307617]
+[head-select][omics] Selected head=2 via SK loss: [3.552536964416504, 3.557321786880493, 3.533315420150757, 3.5376007556915283, 3.5407936573028564]
+[epoch-checkpoint] Saved completed epoch 18: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+########## TRAIN Epoch: 19 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.0370	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.1858	avg_omics_ce_loss: 0.8179	avg_modref_loss: 0.0009	avg_surv_loss: 0.0000
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.0685	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2351	avg_omics_ce_loss: 0.8487	avg_modref_loss: 0.0011	avg_surv_loss: 0.0000
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.0783	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2346	avg_omics_ce_loss: 0.8483	avg_modref_loss: 0.0012	avg_surv_loss: 0.0132
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.1632	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2706	avg_omics_ce_loss: 0.8713	avg_modref_loss: 0.0015	avg_surv_loss: 0.0655
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.3136	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2349	avg_omics_ce_loss: 0.8475	avg_modref_loss: 0.0014	avg_surv_loss: 0.2474
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.2966	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2203	avg_omics_ce_loss: 0.8365	avg_modref_loss: 0.0013	avg_surv_loss: 0.2445
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.3056	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2347	avg_omics_ce_loss: 0.8462	avg_modref_loss: 0.0013	avg_surv_loss: 0.2397
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.2618	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2171	avg_omics_ce_loss: 0.8340	avg_modref_loss: 0.0014	avg_surv_loss: 0.2117
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.2611	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2089	avg_omics_ce_loss: 0.8278	avg_modref_loss: 0.0014	avg_surv_loss: 0.2189
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.2538	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2202	avg_omics_ce_loss: 0.8352	avg_modref_loss: 0.0014	avg_surv_loss: 0.2011
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.2478	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2217	avg_omics_ce_loss: 0.8355	avg_modref_loss: 0.0014	avg_surv_loss: 0.1949
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.3507	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2192	avg_omics_ce_loss: 0.8330	avg_modref_loss: 0.0014	avg_surv_loss: 0.3008
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.3266	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2167	avg_omics_ce_loss: 0.8309	avg_modref_loss: 0.0013	avg_surv_loss: 0.2781
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.3975	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2178	avg_omics_ce_loss: 0.8310	avg_modref_loss: 0.0013	avg_surv_loss: 0.3489
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.3770	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2221	avg_omics_ce_loss: 0.8332	avg_modref_loss: 0.0013	avg_surv_loss: 0.3256
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.3600	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2256	avg_omics_ce_loss: 0.8350	avg_modref_loss: 0.0014	avg_surv_loss: 0.3053
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.3424	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2258	avg_omics_ce_loss: 0.8347	avg_modref_loss: 0.0013	avg_surv_loss: 0.2880
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.3542	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2235	avg_omics_ce_loss: 0.8326	avg_modref_loss: 0.0013	avg_surv_loss: 0.3023
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.3602	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2311	avg_omics_ce_loss: 0.8371	avg_modref_loss: 0.0013	avg_surv_loss: 0.3018
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.3447	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2312	avg_omics_ce_loss: 0.8364	avg_modref_loss: 0.0013	avg_surv_loss: 0.2868
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.3386	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2355	avg_omics_ce_loss: 0.8387	avg_modref_loss: 0.0014	avg_surv_loss: 0.2777
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.3351	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2380	avg_omics_ce_loss: 0.8400	avg_modref_loss: 0.0014	avg_surv_loss: 0.2721
+[head-select][wsi] Selected head=0 via SK loss: [3.403620719909668, 3.442349672317505, 3.44356369972229, 3.4455361366271973, 3.4423587322235107]
+[head-select][omics] Selected head=2 via SK loss: [3.555072784423828, 3.5574872493743896, 3.537094831466675, 3.5462875366210938, 3.540919303894043]
+[epoch-checkpoint] Saved completed epoch 19: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+########## TRAIN Epoch: 20 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.1693	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2331	avg_omics_ce_loss: 0.8202	avg_modref_loss: 0.0023	avg_surv_loss: 0.1072
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.1054	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2308	avg_omics_ce_loss: 0.8192	avg_modref_loss: 0.0018	avg_surv_loss: 0.0536
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.3485	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2301	avg_omics_ce_loss: 0.8180	avg_modref_loss: 0.0016	avg_surv_loss: 0.3005
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.2945	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2525	avg_omics_ce_loss: 0.8322	avg_modref_loss: 0.0016	avg_surv_loss: 0.2254
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.3695	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2580	avg_omics_ce_loss: 0.8347	avg_modref_loss: 0.0016	avg_surv_loss: 0.2982
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.3164	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2539	avg_omics_ce_loss: 0.8309	avg_modref_loss: 0.0016	avg_surv_loss: 0.2501
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.2789	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2499	avg_omics_ce_loss: 0.8280	avg_modref_loss: 0.0015	avg_surv_loss: 0.2145
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.2390	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2352	avg_omics_ce_loss: 0.8181	avg_modref_loss: 0.0015	avg_surv_loss: 0.1878
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.2443	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2246	avg_omics_ce_loss: 0.8103	avg_modref_loss: 0.0015	avg_surv_loss: 0.2030
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.2252	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2247	avg_omics_ce_loss: 0.8099	avg_modref_loss: 0.0015	avg_surv_loss: 0.1829
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.2043	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2204	avg_omics_ce_loss: 0.8068	avg_modref_loss: 0.0015	avg_surv_loss: 0.1663
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.2351	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2206	avg_omics_ce_loss: 0.8066	avg_modref_loss: 0.0016	avg_surv_loss: 0.1977
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.2296	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2276	avg_omics_ce_loss: 0.8108	avg_modref_loss: 0.0015	avg_surv_loss: 0.1856
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.2170	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2278	avg_omics_ce_loss: 0.8102	avg_modref_loss: 0.0015	avg_surv_loss: 0.1737
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.2149	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2305	avg_omics_ce_loss: 0.8115	avg_modref_loss: 0.0015	avg_surv_loss: 0.1700
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.1981	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2219	avg_omics_ce_loss: 0.8053	avg_modref_loss: 0.0015	avg_surv_loss: 0.1600
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.1885	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2221	avg_omics_ce_loss: 0.8049	avg_modref_loss: 0.0015	avg_surv_loss: 0.1509
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.1776	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2196	avg_omics_ce_loss: 0.8028	avg_modref_loss: 0.0015	avg_surv_loss: 0.1426
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.1986	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2174	avg_omics_ce_loss: 0.8009	avg_modref_loss: 0.0016	avg_surv_loss: 0.1650
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.2493	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2266	avg_omics_ce_loss: 0.8065	avg_modref_loss: 0.0016	avg_surv_loss: 0.2086
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.2420	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2285	avg_omics_ce_loss: 0.8073	avg_modref_loss: 0.0016	avg_surv_loss: 0.2002
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.2399	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2308	avg_omics_ce_loss: 0.8086	avg_modref_loss: 0.0016	avg_surv_loss: 0.1962
+[head-select][wsi] Selected head=0 via SK loss: [3.3917958736419678, 3.439084768295288, 3.4403254985809326, 3.4400627613067627, 3.4413681030273438]
+[head-select][omics] Selected head=4 via SK loss: [3.5551629066467285, 3.557565927505493, 3.5469613075256348, 3.547544002532959, 3.5406928062438965]
+[epoch-checkpoint] Saved completed epoch 20: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+########## TRAIN Epoch: 21 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.0039	avg_wsi_instance_loss: 0.0340	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.1347	avg_omics_ce_loss: 0.7598	avg_modref_loss: 0.0021	avg_surv_loss: 0.0215
+batch 1	avg_bag_size: 4096.0000	avg_loss: 0.9854	avg_wsi_instance_loss: 0.0340	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.1347	avg_omics_ce_loss: 0.7597	avg_modref_loss: 0.0019	avg_surv_loss: 0.0114
+batch 2	avg_bag_size: 4096.0000	avg_loss: 0.9780	avg_wsi_instance_loss: 0.0340	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.1337	avg_omics_ce_loss: 0.7594	avg_modref_loss: 0.0017	avg_surv_loss: 0.0076
+batch 3	avg_bag_size: 4096.0000	avg_loss: 0.9879	avg_wsi_instance_loss: 0.0341	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.1444	avg_omics_ce_loss: 0.7666	avg_modref_loss: 0.0016	avg_surv_loss: 0.0057
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.0133	avg_wsi_instance_loss: 0.0341	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.1782	avg_omics_ce_loss: 0.7892	avg_modref_loss: 0.0017	avg_surv_loss: 0.0046
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.1482	avg_wsi_instance_loss: 0.0341	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2000	avg_omics_ce_loss: 0.8040	avg_modref_loss: 0.0017	avg_surv_loss: 0.1223
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.1442	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2041	avg_omics_ce_loss: 0.8058	avg_modref_loss: 0.0017	avg_surv_loss: 0.1138
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.1383	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2114	avg_omics_ce_loss: 0.8107	avg_modref_loss: 0.0016	avg_surv_loss: 0.1027
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.1150	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.1974	avg_omics_ce_loss: 0.8012	avg_modref_loss: 0.0016	avg_surv_loss: 0.0919
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.1484	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.1989	avg_omics_ce_loss: 0.8024	avg_modref_loss: 0.0015	avg_surv_loss: 0.1228
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.1417	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2051	avg_omics_ce_loss: 0.8061	avg_modref_loss: 0.0015	avg_surv_loss: 0.1117
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.1498	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2140	avg_omics_ce_loss: 0.8115	avg_modref_loss: 0.0016	avg_surv_loss: 0.1131
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.1545	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2285	avg_omics_ce_loss: 0.8206	avg_modref_loss: 0.0016	avg_surv_loss: 0.1052
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.1539	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2373	avg_omics_ce_loss: 0.8262	avg_modref_loss: 0.0015	avg_surv_loss: 0.0979
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.1496	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2385	avg_omics_ce_loss: 0.8270	avg_modref_loss: 0.0015	avg_surv_loss: 0.0930
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.1552	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2457	avg_omics_ce_loss: 0.8313	avg_modref_loss: 0.0015	avg_surv_loss: 0.0922
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.1344	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2277	avg_omics_ce_loss: 0.8193	avg_modref_loss: 0.0015	avg_surv_loss: 0.0868
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.1540	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2318	avg_omics_ce_loss: 0.8218	avg_modref_loss: 0.0015	avg_surv_loss: 0.1034
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.1484	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2312	avg_omics_ce_loss: 0.8208	avg_modref_loss: 0.0015	avg_surv_loss: 0.0980
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.1742	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2328	avg_omics_ce_loss: 0.8213	avg_modref_loss: 0.0015	avg_surv_loss: 0.1230
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.1637	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2278	avg_omics_ce_loss: 0.8175	avg_modref_loss: 0.0015	avg_surv_loss: 0.1173
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.1581	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2237	avg_omics_ce_loss: 0.8146	avg_modref_loss: 0.0015	avg_surv_loss: 0.1149
+[head-select][wsi] Selected head=0 via SK loss: [3.3870458602905273, 3.432271718978882, 3.4305992126464844, 3.4351465702056885, 3.4319589138031006]
+[head-select][omics] Selected head=4 via SK loss: [3.554898977279663, 3.5575110912323, 3.5530731678009033, 3.5475776195526123, 3.5437636375427246]
+[epoch-checkpoint] Saved completed epoch 21: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+########## TRAIN Epoch: 22 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.0512	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2205	avg_omics_ce_loss: 0.7984	avg_modref_loss: 0.0012	avg_surv_loss: 0.0065
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.3810	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2167	avg_omics_ce_loss: 0.7978	avg_modref_loss: 0.0016	avg_surv_loss: 0.3471
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.2515	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2003	avg_omics_ce_loss: 0.7875	avg_modref_loss: 0.0014	avg_surv_loss: 0.2338
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.2415	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2147	avg_omics_ce_loss: 0.7968	avg_modref_loss: 0.0013	avg_surv_loss: 0.2091
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.2195	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.1963	avg_omics_ce_loss: 0.7845	avg_modref_loss: 0.0013	avg_surv_loss: 0.2041
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.1936	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2083	avg_omics_ce_loss: 0.7910	avg_modref_loss: 0.0013	avg_surv_loss: 0.1701
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.1732	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2091	avg_omics_ce_loss: 0.7912	avg_modref_loss: 0.0012	avg_surv_loss: 0.1476
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.1640	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2220	avg_omics_ce_loss: 0.7986	avg_modref_loss: 0.0012	avg_surv_loss: 0.1292
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.1523	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2265	avg_omics_ce_loss: 0.8009	avg_modref_loss: 0.0012	avg_surv_loss: 0.1148
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.1421	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2205	avg_omics_ce_loss: 0.7969	avg_modref_loss: 0.0012	avg_surv_loss: 0.1085
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.1342	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2237	avg_omics_ce_loss: 0.7988	avg_modref_loss: 0.0012	avg_surv_loss: 0.0986
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.1313	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2184	avg_omics_ce_loss: 0.7955	avg_modref_loss: 0.0012	avg_surv_loss: 0.1006
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.1096	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2007	avg_omics_ce_loss: 0.7836	avg_modref_loss: 0.0011	avg_surv_loss: 0.0928
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.1148	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.1985	avg_omics_ce_loss: 0.7817	avg_modref_loss: 0.0011	avg_surv_loss: 0.1005
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.1109	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.1996	avg_omics_ce_loss: 0.7820	avg_modref_loss: 0.0012	avg_surv_loss: 0.0963
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.1123	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2006	avg_omics_ce_loss: 0.7821	avg_modref_loss: 0.0012	avg_surv_loss: 0.0965
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.1202	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2116	avg_omics_ce_loss: 0.7890	avg_modref_loss: 0.0012	avg_surv_loss: 0.0958
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.1494	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2067	avg_omics_ce_loss: 0.7855	avg_modref_loss: 0.0012	avg_surv_loss: 0.1295
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.1489	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2138	avg_omics_ce_loss: 0.7899	avg_modref_loss: 0.0012	avg_surv_loss: 0.1227
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.1537	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2092	avg_omics_ce_loss: 0.7866	avg_modref_loss: 0.0012	avg_surv_loss: 0.1317
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.1508	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2136	avg_omics_ce_loss: 0.7891	avg_modref_loss: 0.0012	avg_surv_loss: 0.1257
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.1521	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2181	avg_omics_ce_loss: 0.7918	avg_modref_loss: 0.0012	avg_surv_loss: 0.1232
+[head-select][wsi] Selected head=0 via SK loss: [3.392960786819458, 3.428168535232544, 3.428309679031372, 3.4281725883483887, 3.428967237472534]
+[head-select][omics] Selected head=3 via SK loss: [3.5550949573516846, 3.5578832626342773, 3.5540239810943604, 3.54764723777771, 3.551682949066162]
+[epoch-checkpoint] Saved completed epoch 22: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+########## TRAIN Epoch: 23 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.0031	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.1683	avg_omics_ce_loss: 0.7668	avg_modref_loss: 0.0013	avg_surv_loss: 0.0004
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.0587	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2101	avg_omics_ce_loss: 0.7961	avg_modref_loss: 0.0011	avg_surv_loss: 0.0290
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.0463	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2102	avg_omics_ce_loss: 0.7961	avg_modref_loss: 0.0011	avg_surv_loss: 0.0194
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.0442	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2099	avg_omics_ce_loss: 0.7959	avg_modref_loss: 0.0010	avg_surv_loss: 0.0147
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.0348	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.1733	avg_omics_ce_loss: 0.7720	avg_modref_loss: 0.0010	avg_surv_loss: 0.0372
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.0292	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.1724	avg_omics_ce_loss: 0.7710	avg_modref_loss: 0.0010	avg_surv_loss: 0.0338
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.0719	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.1979	avg_omics_ce_loss: 0.7868	avg_modref_loss: 0.0011	avg_surv_loss: 0.0541
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.0702	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2052	avg_omics_ce_loss: 0.7914	avg_modref_loss: 0.0011	avg_surv_loss: 0.0474
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.0740	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2002	avg_omics_ce_loss: 0.7885	avg_modref_loss: 0.0011	avg_surv_loss: 0.0560
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.0827	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2100	avg_omics_ce_loss: 0.7948	avg_modref_loss: 0.0011	avg_surv_loss: 0.0554
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.1265	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2180	avg_omics_ce_loss: 0.8000	avg_modref_loss: 0.0011	avg_surv_loss: 0.0932
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.1208	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2215	avg_omics_ce_loss: 0.8018	avg_modref_loss: 0.0011	avg_surv_loss: 0.0854
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.1317	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2237	avg_omics_ce_loss: 0.8033	avg_modref_loss: 0.0011	avg_surv_loss: 0.0935
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.1888	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2226	avg_omics_ce_loss: 0.8024	avg_modref_loss: 0.0012	avg_surv_loss: 0.1521
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.1847	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2304	avg_omics_ce_loss: 0.8075	avg_modref_loss: 0.0011	avg_surv_loss: 0.1420
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.1757	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2293	avg_omics_ce_loss: 0.8064	avg_modref_loss: 0.0011	avg_surv_loss: 0.1334
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.1647	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2252	avg_omics_ce_loss: 0.8037	avg_modref_loss: 0.0011	avg_surv_loss: 0.1262
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.1508	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2166	avg_omics_ce_loss: 0.7980	avg_modref_loss: 0.0011	avg_surv_loss: 0.1197
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.1428	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2138	avg_omics_ce_loss: 0.7960	avg_modref_loss: 0.0011	avg_surv_loss: 0.1136
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.1365	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2135	avg_omics_ce_loss: 0.7956	avg_modref_loss: 0.0011	avg_surv_loss: 0.1079
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.1272	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2089	avg_omics_ce_loss: 0.7924	avg_modref_loss: 0.0011	avg_surv_loss: 0.1028
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.1290	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2135	avg_omics_ce_loss: 0.7953	avg_modref_loss: 0.0011	avg_surv_loss: 0.1007
+[head-select][wsi] Selected head=0 via SK loss: [3.3844499588012695, 3.4324684143066406, 3.4302055835723877, 3.437164306640625, 3.43471622467041]
+[head-select][omics] Selected head=3 via SK loss: [3.555307626724243, 3.5583608150482178, 3.5543012619018555, 3.549213409423828, 3.5565500259399414]
+[epoch-checkpoint] Saved completed epoch 23: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+########## TRAIN Epoch: 24 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.1920	avg_wsi_instance_loss: 0.0341	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.1585	avg_omics_ce_loss: 0.7574	avg_modref_loss: 0.0007	avg_surv_loss: 0.1991
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.1345	avg_wsi_instance_loss: 0.0341	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.1833	avg_omics_ce_loss: 0.7716	avg_modref_loss: 0.0014	avg_surv_loss: 0.1305
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.1191	avg_wsi_instance_loss: 0.0341	avg_omics_instance_loss: 0.0355	avg_wsi_ce_loss: 1.2211	avg_omics_ce_loss: 0.7957	avg_modref_loss: 0.0012	avg_surv_loss: 0.0870
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.0968	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2171	avg_omics_ce_loss: 0.7928	avg_modref_loss: 0.0011	avg_surv_loss: 0.0652
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.0884	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2237	avg_omics_ce_loss: 0.7970	avg_modref_loss: 0.0011	avg_surv_loss: 0.0532
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.0695	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2129	avg_omics_ce_loss: 0.7899	avg_modref_loss: 0.0010	avg_surv_loss: 0.0443
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.0823	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2070	avg_omics_ce_loss: 0.7849	avg_modref_loss: 0.0011	avg_surv_loss: 0.0609
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.0891	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2068	avg_omics_ce_loss: 0.7847	avg_modref_loss: 0.0011	avg_surv_loss: 0.0689
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.0850	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2125	avg_omics_ce_loss: 0.7876	avg_modref_loss: 0.0011	avg_surv_loss: 0.0612
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.1025	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2168	avg_omics_ce_loss: 0.7900	avg_modref_loss: 0.0011	avg_surv_loss: 0.0742
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.0981	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2204	avg_omics_ce_loss: 0.7920	avg_modref_loss: 0.0011	avg_surv_loss: 0.0676
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.0908	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2190	avg_omics_ce_loss: 0.7911	avg_modref_loss: 0.0011	avg_surv_loss: 0.0620
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.0948	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2243	avg_omics_ce_loss: 0.7947	avg_modref_loss: 0.0011	avg_surv_loss: 0.0607
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.0846	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2167	avg_omics_ce_loss: 0.7896	avg_modref_loss: 0.0011	avg_surv_loss: 0.0573
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.1021	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2248	avg_omics_ce_loss: 0.7948	avg_modref_loss: 0.0011	avg_surv_loss: 0.0685
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.0975	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2230	avg_omics_ce_loss: 0.7939	avg_modref_loss: 0.0010	avg_surv_loss: 0.0646
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.0902	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2190	avg_omics_ce_loss: 0.7914	avg_modref_loss: 0.0011	avg_surv_loss: 0.0609
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.0888	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2157	avg_omics_ce_loss: 0.7891	avg_modref_loss: 0.0011	avg_surv_loss: 0.0626
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.0852	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2127	avg_omics_ce_loss: 0.7870	avg_modref_loss: 0.0010	avg_surv_loss: 0.0610
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.0832	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2145	avg_omics_ce_loss: 0.7880	avg_modref_loss: 0.0010	avg_surv_loss: 0.0580
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.0803	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2097	avg_omics_ce_loss: 0.7848	avg_modref_loss: 0.0010	avg_surv_loss: 0.0593
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.0794	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2098	avg_omics_ce_loss: 0.7849	avg_modref_loss: 0.0010	avg_surv_loss: 0.0581
+[head-select][wsi] Selected head=0 via SK loss: [3.4012112617492676, 3.4296138286590576, 3.4282779693603516, 3.430000066757202, 3.428490161895752]
+[head-select][omics] Selected head=3 via SK loss: [3.5553700923919678, 3.5582680702209473, 3.554257869720459, 3.5528273582458496, 3.5570664405822754]
+[epoch-checkpoint] Saved completed epoch 24: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+########## TRAIN Epoch: 25 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 0.9904	avg_wsi_instance_loss: 0.0341	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.1622	avg_omics_ce_loss: 0.7479	avg_modref_loss: 0.0018	avg_surv_loss: 0.0001
+batch 1	avg_bag_size: 4096.0000	avg_loss: 0.9994	avg_wsi_instance_loss: 0.0341	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.1827	avg_omics_ce_loss: 0.7624	avg_modref_loss: 0.0015	avg_surv_loss: 0.0002
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.1108	avg_wsi_instance_loss: 0.0341	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.1586	avg_omics_ce_loss: 0.7482	avg_modref_loss: 0.0014	avg_surv_loss: 0.1336
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.1220	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.1471	avg_omics_ce_loss: 0.7409	avg_modref_loss: 0.0013	avg_surv_loss: 0.1514
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.1213	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.1854	avg_omics_ce_loss: 0.7651	avg_modref_loss: 0.0012	avg_surv_loss: 0.1211
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.1366	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2102	avg_omics_ce_loss: 0.7813	avg_modref_loss: 0.0012	avg_surv_loss: 0.1171
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.1000	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.1844	avg_omics_ce_loss: 0.7640	avg_modref_loss: 0.0011	avg_surv_loss: 0.1004
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.0978	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.1984	avg_omics_ce_loss: 0.7726	avg_modref_loss: 0.0011	avg_surv_loss: 0.0878
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.0917	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2037	avg_omics_ce_loss: 0.7760	avg_modref_loss: 0.0011	avg_surv_loss: 0.0781
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.1056	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2170	avg_omics_ce_loss: 0.7844	avg_modref_loss: 0.0011	avg_surv_loss: 0.0800
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.1140	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2198	avg_omics_ce_loss: 0.7862	avg_modref_loss: 0.0011	avg_surv_loss: 0.0867
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.0960	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2071	avg_omics_ce_loss: 0.7781	avg_modref_loss: 0.0011	avg_surv_loss: 0.0796
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.0907	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2074	avg_omics_ce_loss: 0.7777	avg_modref_loss: 0.0011	avg_surv_loss: 0.0735
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.0911	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2133	avg_omics_ce_loss: 0.7815	avg_modref_loss: 0.0011	avg_surv_loss: 0.0695
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.0830	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2096	avg_omics_ce_loss: 0.7791	avg_modref_loss: 0.0010	avg_surv_loss: 0.0649
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.0816	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2120	avg_omics_ce_loss: 0.7806	avg_modref_loss: 0.0011	avg_surv_loss: 0.0608
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.0709	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2037	avg_omics_ce_loss: 0.7751	avg_modref_loss: 0.0011	avg_surv_loss: 0.0574
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.0893	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2037	avg_omics_ce_loss: 0.7750	avg_modref_loss: 0.0011	avg_surv_loss: 0.0762
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.0877	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2058	avg_omics_ce_loss: 0.7763	avg_modref_loss: 0.0011	avg_surv_loss: 0.0723
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.0890	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2118	avg_omics_ce_loss: 0.7804	avg_modref_loss: 0.0011	avg_surv_loss: 0.0689
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.0822	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2072	avg_omics_ce_loss: 0.7773	avg_modref_loss: 0.0011	avg_surv_loss: 0.0662
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.0814	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2074	avg_omics_ce_loss: 0.7775	avg_modref_loss: 0.0011	avg_surv_loss: 0.0650
+[head-select][wsi] Selected head=0 via SK loss: [3.3942365646362305, 3.425819158554077, 3.4280900955200195, 3.4314205646514893, 3.4264659881591797]
+[head-select][omics] Selected head=2 via SK loss: [3.5550806522369385, 3.5582704544067383, 3.5541443824768066, 3.5553224086761475, 3.557258367538452]
+[epoch-checkpoint] Saved completed epoch 25: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+########## TRAIN Epoch: 26 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.4217	avg_wsi_instance_loss: 0.0341	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.1664	avg_omics_ce_loss: 0.7552	avg_modref_loss: 0.0014	avg_surv_loss: 0.4257
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.2750	avg_wsi_instance_loss: 0.0341	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2518	avg_omics_ce_loss: 0.8137	avg_modref_loss: 0.0013	avg_surv_loss: 0.2157
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.1911	avg_wsi_instance_loss: 0.0341	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2358	avg_omics_ce_loss: 0.8038	avg_modref_loss: 0.0012	avg_surv_loss: 0.1475
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.2435	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2274	avg_omics_ce_loss: 0.7991	avg_modref_loss: 0.0012	avg_surv_loss: 0.2036
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.2395	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2310	avg_omics_ce_loss: 0.8021	avg_modref_loss: 0.0011	avg_surv_loss: 0.1981
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.1957	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2186	avg_omics_ce_loss: 0.7943	avg_modref_loss: 0.0011	avg_surv_loss: 0.1654
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.1719	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2166	avg_omics_ce_loss: 0.7928	avg_modref_loss: 0.0011	avg_surv_loss: 0.1418
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.1517	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2146	avg_omics_ce_loss: 0.7918	avg_modref_loss: 0.0010	avg_surv_loss: 0.1241
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.1325	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2093	avg_omics_ce_loss: 0.7876	avg_modref_loss: 0.0010	avg_surv_loss: 0.1103
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.1258	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2127	avg_omics_ce_loss: 0.7902	avg_modref_loss: 0.0010	avg_surv_loss: 0.0994
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.1128	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2076	avg_omics_ce_loss: 0.7870	avg_modref_loss: 0.0010	avg_surv_loss: 0.0913
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.0954	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.1965	avg_omics_ce_loss: 0.7795	avg_modref_loss: 0.0010	avg_surv_loss: 0.0837
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.0935	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2001	avg_omics_ce_loss: 0.7821	avg_modref_loss: 0.0010	avg_surv_loss: 0.0778
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.0824	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.1941	avg_omics_ce_loss: 0.7781	avg_modref_loss: 0.0009	avg_surv_loss: 0.0722
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.0901	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2007	avg_omics_ce_loss: 0.7823	avg_modref_loss: 0.0009	avg_surv_loss: 0.0749
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.0902	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.1981	avg_omics_ce_loss: 0.7805	avg_modref_loss: 0.0009	avg_surv_loss: 0.0764
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.0899	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2035	avg_omics_ce_loss: 0.7841	avg_modref_loss: 0.0010	avg_surv_loss: 0.0721
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.0895	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2082	avg_omics_ce_loss: 0.7873	avg_modref_loss: 0.0009	avg_surv_loss: 0.0681
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.0811	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.1984	avg_omics_ce_loss: 0.7809	avg_modref_loss: 0.0010	avg_surv_loss: 0.0670
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.0776	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.1987	avg_omics_ce_loss: 0.7811	avg_modref_loss: 0.0009	avg_surv_loss: 0.0637
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.0796	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2052	avg_omics_ce_loss: 0.7853	avg_modref_loss: 0.0009	avg_surv_loss: 0.0607
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.0807	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2077	avg_omics_ce_loss: 0.7868	avg_modref_loss: 0.0009	avg_surv_loss: 0.0594
+[head-select][wsi] Selected head=0 via SK loss: [3.3852851390838623, 3.428818464279175, 3.4305341243743896, 3.43339467048645, 3.430928945541382]
+[head-select][omics] Selected head=2 via SK loss: [3.5551042556762695, 3.558161735534668, 3.554485559463501, 3.556422233581543, 3.5572166442871094]
+[epoch-checkpoint] Saved completed epoch 26: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+########## TRAIN Epoch: 27 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.0372	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.1976	avg_omics_ce_loss: 0.7811	avg_modref_loss: 0.0008	avg_surv_loss: 0.0128
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.0360	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.1777	avg_omics_ce_loss: 0.7672	avg_modref_loss: 0.0008	avg_surv_loss: 0.0370
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.0511	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2141	avg_omics_ce_loss: 0.7915	avg_modref_loss: 0.0008	avg_surv_loss: 0.0246
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.1680	avg_wsi_instance_loss: 0.0341	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2212	avg_omics_ce_loss: 0.7964	avg_modref_loss: 0.0008	avg_surv_loss: 0.1326
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.4275	avg_wsi_instance_loss: 0.0341	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2354	avg_omics_ce_loss: 0.8052	avg_modref_loss: 0.0008	avg_surv_loss: 0.3825
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.3867	avg_wsi_instance_loss: 0.0341	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2449	avg_omics_ce_loss: 0.8109	avg_modref_loss: 0.0009	avg_surv_loss: 0.3351
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.4127	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2382	avg_omics_ce_loss: 0.8067	avg_modref_loss: 0.0009	avg_surv_loss: 0.3649
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.3762	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2451	avg_omics_ce_loss: 0.8108	avg_modref_loss: 0.0009	avg_surv_loss: 0.3238
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.3321	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2316	avg_omics_ce_loss: 0.8012	avg_modref_loss: 0.0009	avg_surv_loss: 0.2921
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.3017	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2287	avg_omics_ce_loss: 0.7992	avg_modref_loss: 0.0009	avg_surv_loss: 0.2629
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.2855	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2390	avg_omics_ce_loss: 0.8055	avg_modref_loss: 0.0009	avg_surv_loss: 0.2390
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.2563	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2282	avg_omics_ce_loss: 0.7987	avg_modref_loss: 0.0009	avg_surv_loss: 0.2191
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.2477	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2291	avg_omics_ce_loss: 0.7996	avg_modref_loss: 0.0009	avg_surv_loss: 0.2088
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.2361	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2339	avg_omics_ce_loss: 0.8024	avg_modref_loss: 0.0009	avg_surv_loss: 0.1938
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.2209	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2315	avg_omics_ce_loss: 0.8010	avg_modref_loss: 0.0009	avg_surv_loss: 0.1809
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.2134	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2267	avg_omics_ce_loss: 0.7979	avg_modref_loss: 0.0009	avg_surv_loss: 0.1767
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.2044	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2251	avg_omics_ce_loss: 0.7969	avg_modref_loss: 0.0009	avg_surv_loss: 0.1693
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.1959	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2268	avg_omics_ce_loss: 0.7976	avg_modref_loss: 0.0009	avg_surv_loss: 0.1599
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.1851	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2235	avg_omics_ce_loss: 0.7952	avg_modref_loss: 0.0009	avg_surv_loss: 0.1515
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.1767	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2223	avg_omics_ce_loss: 0.7945	avg_modref_loss: 0.0009	avg_surv_loss: 0.1444
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.1637	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2149	avg_omics_ce_loss: 0.7897	avg_modref_loss: 0.0009	avg_surv_loss: 0.1377
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.1543	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2067	avg_omics_ce_loss: 0.7844	avg_modref_loss: 0.0009	avg_surv_loss: 0.1348
+[head-select][wsi] Selected head=0 via SK loss: [3.386241912841797, 3.42417311668396, 3.4240498542785645, 3.4272613525390625, 3.4251480102539062]
+[head-select][omics] Selected head=0 via SK loss: [3.554914712905884, 3.55808162689209, 3.5553038120269775, 3.5565645694732666, 3.5569536685943604]
+[epoch-checkpoint] Saved completed epoch 27: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+########## TRAIN Epoch: 28 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.0656	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2442	avg_omics_ce_loss: 0.8167	avg_modref_loss: 0.0008	avg_surv_loss: 0.0000
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.2076	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2670	avg_omics_ce_loss: 0.8309	avg_modref_loss: 0.0009	avg_surv_loss: 0.1320
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.1432	avg_wsi_instance_loss: 0.0344	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2460	avg_omics_ce_loss: 0.8164	avg_modref_loss: 0.0008	avg_surv_loss: 0.0882
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.1347	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2471	avg_omics_ce_loss: 0.8164	avg_modref_loss: 0.0008	avg_surv_loss: 0.0764
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.2175	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2464	avg_omics_ce_loss: 0.8166	avg_modref_loss: 0.0009	avg_surv_loss: 0.1612
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.1958	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2542	avg_omics_ce_loss: 0.8213	avg_modref_loss: 0.0008	avg_surv_loss: 0.1344
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.1777	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2538	avg_omics_ce_loss: 0.8206	avg_modref_loss: 0.0009	avg_surv_loss: 0.1152
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.1892	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2465	avg_omics_ce_loss: 0.8164	avg_modref_loss: 0.0009	avg_surv_loss: 0.1334
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.1694	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2412	avg_omics_ce_loss: 0.8131	avg_modref_loss: 0.0009	avg_surv_loss: 0.1185
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.1524	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2328	avg_omics_ce_loss: 0.8076	avg_modref_loss: 0.0009	avg_surv_loss: 0.1073
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.1453	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2333	avg_omics_ce_loss: 0.8084	avg_modref_loss: 0.0008	avg_surv_loss: 0.1002
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.1311	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2268	avg_omics_ce_loss: 0.8042	avg_modref_loss: 0.0009	avg_surv_loss: 0.0919
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.1176	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2180	avg_omics_ce_loss: 0.7983	avg_modref_loss: 0.0009	avg_surv_loss: 0.0848
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.1128	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2201	avg_omics_ce_loss: 0.7996	avg_modref_loss: 0.0009	avg_surv_loss: 0.0789
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.1115	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2247	avg_omics_ce_loss: 0.8027	avg_modref_loss: 0.0009	avg_surv_loss: 0.0741
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.1032	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2176	avg_omics_ce_loss: 0.7980	avg_modref_loss: 0.0009	avg_surv_loss: 0.0710
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.1010	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2191	avg_omics_ce_loss: 0.7990	avg_modref_loss: 0.0009	avg_surv_loss: 0.0679
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.0919	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2110	avg_omics_ce_loss: 0.7935	avg_modref_loss: 0.0009	avg_surv_loss: 0.0659
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.0893	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2104	avg_omics_ce_loss: 0.7932	avg_modref_loss: 0.0009	avg_surv_loss: 0.0632
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.0836	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2077	avg_omics_ce_loss: 0.7914	avg_modref_loss: 0.0009	avg_surv_loss: 0.0600
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.0819	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2056	avg_omics_ce_loss: 0.7898	avg_modref_loss: 0.0009	avg_surv_loss: 0.0605
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.0812	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2061	avg_omics_ce_loss: 0.7900	avg_modref_loss: 0.0009	avg_surv_loss: 0.0593
+[head-select][wsi] Selected head=0 via SK loss: [3.4003210067749023, 3.4238743782043457, 3.419861078262329, 3.4279861450195312, 3.4258697032928467]
+[head-select][omics] Selected head=0 via SK loss: [3.5552892684936523, 3.5582191944122314, 3.5557708740234375, 3.556762933731079, 3.5572149753570557]
+[epoch-checkpoint] Saved completed epoch 28: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+########## TRAIN Epoch: 29 ##########
+batch 0	avg_bag_size: 4096.0000	avg_loss: 1.6510	avg_wsi_instance_loss: 0.0341	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.3779	avg_omics_ce_loss: 0.9027	avg_modref_loss: 0.0006	avg_surv_loss: 0.4756
+batch 1	avg_bag_size: 4096.0000	avg_loss: 1.3317	avg_wsi_instance_loss: 0.0341	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2903	avg_omics_ce_loss: 0.8444	avg_modref_loss: 0.0008	avg_surv_loss: 0.2378
+batch 2	avg_bag_size: 4096.0000	avg_loss: 1.4635	avg_wsi_instance_loss: 0.0341	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2304	avg_omics_ce_loss: 0.8057	avg_modref_loss: 0.0008	avg_surv_loss: 0.4218
+batch 3	avg_bag_size: 4096.0000	avg_loss: 1.3743	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2472	avg_omics_ce_loss: 0.8156	avg_modref_loss: 0.0008	avg_surv_loss: 0.3163
+batch 4	avg_bag_size: 4096.0000	avg_loss: 1.3541	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2298	avg_omics_ce_loss: 0.8041	avg_modref_loss: 0.0008	avg_surv_loss: 0.3123
+batch 5	avg_bag_size: 4096.0000	avg_loss: 1.3035	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2326	avg_omics_ce_loss: 0.8060	avg_modref_loss: 0.0008	avg_surv_loss: 0.2605
+batch 6	avg_bag_size: 4096.0000	avg_loss: 1.2694	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2343	avg_omics_ce_loss: 0.8073	avg_modref_loss: 0.0008	avg_surv_loss: 0.2233
+batch 7	avg_bag_size: 4096.0000	avg_loss: 1.2237	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2135	avg_omics_ce_loss: 0.7938	avg_modref_loss: 0.0008	avg_surv_loss: 0.1957
+batch 8	avg_bag_size: 4096.0000	avg_loss: 1.2082	avg_wsi_instance_loss: 0.0343	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2217	avg_omics_ce_loss: 0.7995	avg_modref_loss: 0.0008	avg_surv_loss: 0.1739
+batch 9	avg_bag_size: 4096.0000	avg_loss: 1.2086	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2151	avg_omics_ce_loss: 0.7953	avg_modref_loss: 0.0008	avg_surv_loss: 0.1786
+batch 10	avg_bag_size: 4096.0000	avg_loss: 1.1874	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2098	avg_omics_ce_loss: 0.7919	avg_modref_loss: 0.0008	avg_surv_loss: 0.1623
+batch 11	avg_bag_size: 4096.0000	avg_loss: 1.1699	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2056	avg_omics_ce_loss: 0.7890	avg_modref_loss: 0.0008	avg_surv_loss: 0.1489
+batch 12	avg_bag_size: 4096.0000	avg_loss: 1.1618	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2086	avg_omics_ce_loss: 0.7910	avg_modref_loss: 0.0008	avg_surv_loss: 0.1374
+batch 13	avg_bag_size: 4096.0000	avg_loss: 1.1457	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2015	avg_omics_ce_loss: 0.7865	avg_modref_loss: 0.0008	avg_surv_loss: 0.1276
+batch 14	avg_bag_size: 4096.0000	avg_loss: 1.1364	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.1985	avg_omics_ce_loss: 0.7846	avg_modref_loss: 0.0009	avg_surv_loss: 0.1212
+batch 15	avg_bag_size: 4096.0000	avg_loss: 1.1322	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2016	avg_omics_ce_loss: 0.7866	avg_modref_loss: 0.0009	avg_surv_loss: 0.1136
+batch 16	avg_bag_size: 4096.0000	avg_loss: 1.1315	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2093	avg_omics_ce_loss: 0.7917	avg_modref_loss: 0.0009	avg_surv_loss: 0.1070
+batch 17	avg_bag_size: 4096.0000	avg_loss: 1.1548	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2038	avg_omics_ce_loss: 0.7882	avg_modref_loss: 0.0009	avg_surv_loss: 0.1351
+batch 18	avg_bag_size: 4096.0000	avg_loss: 1.1423	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.1965	avg_omics_ce_loss: 0.7835	avg_modref_loss: 0.0009	avg_surv_loss: 0.1280
+batch 19	avg_bag_size: 4096.0000	avg_loss: 1.1824	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2034	avg_omics_ce_loss: 0.7880	avg_modref_loss: 0.0009	avg_surv_loss: 0.1627
+batch 20	avg_bag_size: 4096.0000	avg_loss: 1.1742	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2033	avg_omics_ce_loss: 0.7879	avg_modref_loss: 0.0009	avg_surv_loss: 0.1549
+batch 21	avg_bag_size: 4096.0000	avg_loss: 1.1736	avg_wsi_instance_loss: 0.0342	avg_omics_instance_loss: 0.0356	avg_wsi_ce_loss: 1.2059	avg_omics_ce_loss: 0.7895	avg_modref_loss: 0.0009	avg_surv_loss: 0.1520
+[head-select][wsi] Selected head=0 via SK loss: [3.390072822570801, 3.4199180603027344, 3.4228968620300293, 3.4241931438446045, 3.423673152923584]
+[head-select][omics] Selected head=0 via SK loss: [3.555642604827881, 3.5584638118743896, 3.556002616882324, 3.556825876235962, 3.5572915077209473]
+[epoch-checkpoint] Saved completed epoch 29: results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52/recovery_epoch.pth
+##################################### 
+
+End of training. Evaluating on Split TRAIN...:
+End of training. Evaluating on Split TEST...:
+FINISHED!
+
+
+

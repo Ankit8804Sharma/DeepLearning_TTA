@@ -1,0 +1,7 @@
+{
+    "folds":5.0,
+    "total_completed_epochs":150.0,
+    "mean_c_index":0.6684366587,
+    "sample_sd":0.0683687615,
+    "population_sd":0.0611508793
+}

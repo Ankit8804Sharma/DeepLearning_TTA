@@ -1,0 +1,6 @@
+bag_size_test,loss_test,surv_loss_test,c_index_test,fold,results_path
+4096.0,9.331916809082031,9.331916809082031,0.6580756013745704,0.0,results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=0/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-27-18-41-15
+4096.0,10.639102935791016,10.639102935791016,0.6429587482219061,1.0,results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=1/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-28-13-38-23
+4096.0,10.993767738342283,10.993767738342283,0.7266490765171504,2.0,results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=2/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-29-12-40-52
+4096.0,4.61322021484375,4.61322021484375,0.5726872246696035,3.0,results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=3/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-11-30-11-10-19
+4096.0,7.426019191741943,7.426019191741943,0.7418126428027418,4.0,results_reproduction/BRCA_uni_survival::uni/BRCA_uni_survival/k=4/TCGA_BRCA_overall_survival::multimodal::uni/TCGA_BRCA_overall_survival::multimodal::uni::26-12-01-09-03-58
