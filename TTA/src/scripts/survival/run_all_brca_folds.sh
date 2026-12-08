@@ -4,6 +4,7 @@ set -euo pipefail
 
 cd "$(dirname "$(realpath "$0")")/../.."
 
+GPU_ID="${TTA_GPU_ID:-0}"
 MODE="${1:-5ep}"
 START_FOLD="${2:-0}"
 END_FOLD="${3:-4}"
@@ -95,7 +96,7 @@ for ((fold=START_FOLD; fold<=END_FOLD; fold++)); do
     echo "=========================================="
 
     if bash "$TRAIN_SCRIPT" \
-        "$fold" \
+        "$GPU_ID" \
         BRCA_uni_survival \
         dss_survival_days \
         "$SPLIT_DIR" \
